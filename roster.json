@@ -69,8 +69,8 @@
   },
   "defense": {
     "LDE": [
-      "Philip A.",
-      "Brayden H.",
+      "Brayden S.",
+      "Mason A.",
       "Gavin P."
     ],
     "LDG": [
@@ -85,13 +85,13 @@
       "Mason A."
     ],
     "RDE": [
-      "Brayden S.",
-      "Mason A.",
+      "Philip A.",
+      "Brayden H.",
       "Gavin P."
     ],
     "LOLB": [
-      "Brogan A.",
       "Luca D.",
+      "Michael M.",
       "Ace A."
     ],
     "LILB": [
@@ -104,8 +104,8 @@
       "Brooks A."
     ],
     "ROLB": [
+      "Brogan A.",
       "Luca D.",
-      "Michael M.",
       "Ace A."
     ],
     "LC": [
@@ -209,8 +209,8 @@
     "note": "The positional rotations, printed on the depth chart in place of the packages: each a spot and the boys who take it in turn, in order. Every name has to be a boy on the depth chart above, or the build stops. A rotation that names its board `spot` outlines that spot's card heavy on the board, so the spots being rotated stand out.",
     "defense": [
       {
-        "name": "LDE Rotation",
-        "spot": "LDE",
+        "name": "RDE Rotation",
+        "spot": "RDE",
         "players": [
           "Philip A.",
           "Brayden H.",

@@ -3702,7 +3702,7 @@ def _offense_lower(root: Path) -> tuple[str, str]:
 
     The rotations are the same tables the depth chart prints, from the same
     `rotations` block in roster.json, so the sheet in a coach's hand and the chart on
-    the wall cannot disagree about who goes in next. They took the place of the six
+    the wall cannot disagree about who can play where. They took the place of the six
     packages -- the calls each came on for and the subs each made -- when the offense
     stopped substituting by package and started rotating by spot.
     """
@@ -3718,7 +3718,7 @@ def _offense_lower(root: Path) -> tuple[str, str]:
         base = ('<div class="bl-strip"><section class="pk bl-card">'
                 '<p class="pk-name">Base offense</p>'
                 f'<div class="bl-row">{cells}</div></section></div>')
-    return base, (rotations_html(rots, "cs-rots") if rots else "")
+    return base, (rotations_html(rots, "cs-rots", numbered=False) if rots else "")
 
 
 # The lineup, in the order it stands on the field: the seven on the line from left to
@@ -5290,18 +5290,25 @@ def offense_rotations(roster: dict) -> list[dict]:
     return side_rotations(roster, "offense")
 
 
-def rotations_html(rotations: list[dict], cls: str) -> str:
+def rotations_html(rotations: list[dict], cls: str, numbered: bool = True) -> str:
     """The rotation tables in one row: a spot and the boys who take it in turn, drawn
     as the same black-barred card as a position on the depth chart. The depth chart and
-    the call sheet both print it, so the two cannot drift apart."""
+    the call sheet both print it, so the two cannot drift apart.
+
+    `numbered=False` drops the turn numbers and the first boy's starter weight: the
+    offense's rotations say who can play a spot, not who goes in next."""
+    def row(i: int, name: str) -> str:
+        if not numbered:
+            return f'<li><span>{esc(name)}</span></li>'
+        return (f'<li class="{"starter" if i == 0 else ""}"><b>{i + 1}</b>'
+                f'<span>{esc(name)}</span></li>')
+
     cards = "".join(
         f'<div class="dc-pos dc-rot{" dc-hl" if rot.get("spot") else ""}">'
         '<p class="dc-pos-h">'
         f'<span class="dc-abbr">{esc(rot["name"])}</span></p>'
         '<ol class="dc-names">'
-        + "".join(f'<li class="{"starter" if i == 0 else ""}"><b>{i + 1}</b>'
-                  f'<span>{esc(name)}</span></li>'
-                  for i, name in enumerate(rot["players"]))
+        + "".join(row(i, name) for i, name in enumerate(rot["players"]))
         + '</ol></div>'
         for rot in rotations
     )
@@ -5481,7 +5488,7 @@ def side_board(side: str, order: list[str], alt_order: list[str],
     )
     # Rotations take the packages' place where a side has them.
     if rotations:
-        pkg_block = rotations_html(rotations, "dc-pkgs")
+        pkg_block = rotations_html(rotations, "dc-pkgs", numbered=side != "offense")
     return (f'<div class="dc-field" style="--dc-cols:{cols}">{field}</div>'
             f'{pkg_block}')
 

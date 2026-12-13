@@ -1,0 +1,66 @@
+{
+  "note": "The call sheet. Each unit is one lineup grid and the calls under it. 'package' is an offensive FB-TB-Z package number from roster.json, so the backfield is named in one place and the depth chart board and this sheet cannot disagree; the line and the quarterback always come off depth one. A unit with no 'columns' of its own runs the shared ones below, and one with no 'label' is headed by its package's three names, which is the only thing that tells one unit from another. 'omit' names calls this package does not run and 'add' names calls only it does, appended to the bottom of the column named; the rest still come from the shared list, so adding a play there later reaches every unit that has not explicitly dropped it. Omitting a call the unit does not have, or adding one it already has, fails the build rather than doing nothing quietly or printing the same call twice. An entry may be a play's call string, or your own wording for one. The build does not reject wording it does not recognise, because this is the coach's paper; it prints a NOTE for every entry that is not a play's call, so a real call with a typo in it does not pass for one silently. Columns fill independently: a short column is padded with blanks rather than pulling the next call up a row.",
+  "units": [
+    {
+      "package": 1
+    },
+    {
+      "package": 2
+    },
+    {
+      "package": 3,
+      "omit": [
+        "Regular I Z Right 38 Toss"
+      ],
+      "add": {
+        "middle": [
+          "Regular I Z Right 30 Wedge"
+        ]
+      }
+    },
+    {
+      "package": 4,
+      "omit": [
+        "Regular I Z Right 36 Slant",
+        "Regular I Z Right 38 Toss"
+      ],
+      "add": {
+        "middle": [
+          "Regular I Z Right 30 Wedge"
+        ]
+      }
+    },
+    {
+      "package": 6,
+      "spots": {
+        "QB": "Ryan S.",
+        "LTE": "Joseph P."
+      },
+      "omit": [
+        "Regular I Z Right 34 Power",
+        "Regular I Z Right 36 Slant",
+        "Regular I Z Right 38 Toss"
+      ],
+      "add": {
+        "right": [
+          "Regular I Z Right 16 Boot",
+          "Regular I Z Right fake 39 QB boot right"
+        ]
+      }
+    }
+  ],
+  "columns": {
+    "left": [
+      "Regular I Z Right 49 Jet"
+    ],
+    "middle": [
+      "Regular I Z Right 10 Sneak",
+      "Regular I Z Right 20 Dive"
+    ],
+    "right": [
+      "Regular I Z Right 34 Power",
+      "Regular I Z Right 36 Slant",
+      "Regular I Z Right 38 Toss"
+    ]
+  }
+}
