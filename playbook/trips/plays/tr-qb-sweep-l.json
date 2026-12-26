@@ -1,6 +1,5 @@
 {
   "id": "tr-qb-sweep-l",
-  "order": 14,
   "formation": "trips",
   "name": "Trips - Left - 19 Sweep",
   "code": "48",
@@ -11,29 +10,14 @@
   "ball_carrier": "QB",
   "assignments": {
     "QB": {
-      "rule": "Take the snap and sweep left, flat and fast, behind the trips. Turn up outside the tailback's block.",
+      "rule": "Keep it. Sweep left outside the TB.",
       "type": "run",
       "path": [
-        [
-          -1.6,
-          -0.6
-        ],
-        [
-          -6.0,
-          -0.8
-        ],
-        [
-          -8.5,
-          0.2
-        ],
-        [
-          -8.8,
-          2.6
-        ],
-        [
-          -8.8,
-          6.0
-        ]
+        [-1.6, -0.6],
+        [-6.0, -0.8],
+        [-8.5, 0.2],
+        [-8.8, 2.6],
+        [-8.8, 6.0]
       ]
     },
     "TB": {
@@ -41,42 +25,23 @@
       "target": "outside"
     },
     "FB": {
-      "rule": "Run hard to the right like you have the ball. Sell it all the way.",
+      "rule": "Fake a run right.",
       "type": "fake",
       "path": [
-        [
-          4.0,
-          0.2
-        ],
-        [
-          8.0,
-          0.6
-        ]
+        [4.0, 0.2],
+        [8.0, 0.6]
       ]
     }
   },
   "coaching_points": [
-    "The quarterback keeps it every time — tell him before the snap, there is no read.",
-    "He stays behind the trips until the tailback's block is made, then turns it up.",
-    "The tailback helps on the end first and only then climbs to the outside linebacker. Going straight to the linebacker leaves the end free to chase it down from behind.",
-    "The fullback's run to the right is the whole disguise — he has to sell it at full speed with nothing in his hands."
+    "The QB keeps it every time. No read.",
+    "The TB helps on the end first, then climbs.",
+    "The FB's fake is the disguise. He has to sprint it."
   ],
   "alignment": {
-    "X": [
-      -8.0,
-      -0.5
-    ],
-    "Y": [
-      4.2,
-      -0.5
-    ],
-    "TB": [
-      -6.4,
-      -1.5
-    ],
-    "Z": [
-      -9.4,
-      -1.5
-    ]
+    "X": [-8.0, -0.5],
+    "Y": [4.2, -0.5],
+    "TB": [-6.4, -1.5],
+    "Z": [-9.4, -1.5]
   }
 }

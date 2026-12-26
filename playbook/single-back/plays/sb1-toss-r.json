@@ -1,6 +1,5 @@
 {
   "id": "sb1-toss-r",
-  "order": 5,
   "formation": "single-back",
   "name": "Single Back - Tight Right Wing Right - 28 Toss",
   "code": "63",
@@ -10,50 +9,26 @@
   "direction": "right",
   "ball_carrier": "FB",
   "alignment": {
-    "TB": [
-      5.6,
-      -1.6
-    ]
+    "TB": [5.6, -1.6]
   },
   "assignments": {
     "QB": {
-      "rule": "Quick pitch to the fullback, then run the other way, to the left, like you still have it.",
+      "rule": "Pitch to the FB. Fake left.",
       "type": "rollout",
       "path": [
-        [
-          -2.6,
-          -0.8
-        ],
-        [
-          -5.0,
-          -1.2
-        ]
+        [-2.6, -0.8],
+        [-5.0, -1.2]
       ]
     },
     "FB": {
-      "rule": "Run flat and outside, catch the pitch on the run and get to the edge. Ahead of him is a fumble.",
+      "rule": "Catch the pitch on the run. Get outside the Y.",
       "type": "run",
       "path": [
-        [
-          1.6,
-          -0.4
-        ],
-        [
-          4.6,
-          0.0
-        ],
-        [
-          5.6,
-          1.6
-        ],
-        [
-          5.8,
-          4.4
-        ],
-        [
-          5.9,
-          7.0
-        ]
+        [1.6, -0.4],
+        [4.6, 0.0],
+        [5.6, 1.6],
+        [5.8, 4.4],
+        [5.9, 7.0]
       ]
     },
     "TB": {
@@ -67,8 +42,8 @@
     "at": 1
   },
   "coaching_points": [
-    "The wing is out on the edge ahead of the ball and he has the force man — the widest defender who can turn this back inside.",
-    "The fullback pitches from directly behind the quarterback, so the pitch is shorter and flatter than the one out of the Split Formation. Rep it on its own.",
-    "The Z is on the other side with the split end, so this edge is the tight end and the wing and nobody else. Two blockers and the back — if either one misses, there is no third man out there to cover it up."
+    "The pitch goes early. A QB who waits gets tackled with it.",
+    "The TB leads from the wing. He has the first man outside.",
+    "Only two blockers out there. Both have to win."
   ]
 }

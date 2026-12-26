@@ -4,7 +4,7 @@
   "name": "4-4",
   "call": "Base",
   "family": "Base defense",
-  "summary": "Our everyday front. Four down linemen, four linebackers and three deep \u2014 a body off the line for a fourth linebacker, which gives us two extra defenders who can run to the edge.",
+  "summary": "Our everyday front. Four down linemen, four linebackers and three deep — a body off the line for a fourth linebacker, which gives us two extra defenders who can run to the edge.",
   "notes": "Four down linemen on the guards and the ends. Two inside linebackers and two outside linebackers at three yards, with the outside pair responsible for forcing everything back in. Two corners and a free safety behind. This is the front we play unless there is a reason not to.",
   "roles": {
     "LDE": "DL",
@@ -30,177 +30,104 @@
     "ROLB": "Right outside linebacker"
   },
   "alignment": {
-    "LDE": [
-      -3.6,
-      0.8
-    ],
-    "LDG": [
-      -1.4,
-      0.8
-    ],
-    "RDG": [
-      1.4,
-      0.8
-    ],
-    "RDE": [
-      3.6,
-      0.8
-    ],
-    "LOLB": [
-      -4.6,
-      4.4
-    ],
-    "LILB": [
-      -2.5,
-      4.4
-    ],
-    "RILB": [
-      2.5,
-      4.4
-    ],
-    "ROLB": [
-      4.6,
-      4.4
-    ],
-    "LC": [
-      -9.5,
-      4.4
-    ],
-    "RC": [
-      9.5,
-      4.4
-    ],
-    "FS": [
-      0.0,
-      8.0
-    ]
+    "LDE": [-3.6, 0.8],
+    "LDG": [-1.4, 0.8],
+    "RDG": [1.4, 0.8],
+    "RDE": [3.6, 0.8],
+    "LOLB": [-4.6, 4.4],
+    "LILB": [-2.5, 4.4],
+    "RILB": [2.5, 4.4],
+    "ROLB": [4.6, 4.4],
+    "LC": [-9.5, 4.4],
+    "RC": [9.5, 4.4],
+    "FS": [0.0, 8.0]
   },
   "assignments": {
     "LDE": {
-      "rule": "Attack the outside shoulder of the man over you and keep your outside arm free. Squeeze down, but never let anything cross your face to the outside.",
+      "rule": "Contain. Keep your outside arm free. Nothing gets outside you.",
       "type": "attack",
       "path": [
-        [
-          -0.4,
-          -1.4
-        ]
+        [-0.4, -1.4]
       ]
     },
     "LDG": {
-      "rule": "Attack the inside shoulder of the guard and squeeze the middle. You and the other guard keep the center from climbing to a linebacker.",
+      "rule": "Attack the guard's inside shoulder. Squeeze the middle.",
       "type": "attack",
       "path": [
-        [
-          0.4,
-          -1.4
-        ]
+        [0.4, -1.4]
       ]
     },
     "RDG": {
-      "rule": "Attack the inside shoulder of the guard and squeeze the middle. You and the other guard keep the center from climbing to a linebacker.",
+      "rule": "Attack the guard's inside shoulder. Squeeze the middle.",
       "type": "attack",
       "path": [
-        [
-          -0.4,
-          -1.4
-        ]
+        [-0.4, -1.4]
       ]
     },
     "RDE": {
-      "rule": "Attack the outside shoulder of the man over you and keep your outside arm free. Squeeze down, but never let anything cross your face to the outside.",
+      "rule": "Contain. Keep your outside arm free. Nothing gets outside you.",
       "type": "attack",
       "path": [
-        [
-          0.4,
-          -1.4
-        ]
+        [0.4, -1.4]
       ]
     },
     "LOLB": {
-      "rule": "Outside linebacker. You are the force man \u2014 turn everything back inside and never get hooked. If it is a pass, you have the flat.",
+      "rule": "Force everything back inside. On a pass, take the flat.",
       "type": "read",
       "path": [
-        [
-          -0.7,
-          -0.9
-        ]
+        [-0.7, -0.9]
       ]
     },
     "LILB": {
-      "rule": "Three yards deep. Read the back. Fill the first open gap inside and meet the blocker in the hole, not behind it.",
+      "rule": "Read the back. Fill the first open gap inside.",
       "type": "read",
       "path": [
-        [
-          -0.2,
-          -0.7
-        ],
-        [
-          -0.4,
-          -2.0
-        ]
+        [-0.2, -0.7],
+        [-0.4, -2.0]
       ]
     },
     "RILB": {
-      "rule": "Three yards deep. Read the back. Fill the first open gap inside and meet the blocker in the hole, not behind it.",
+      "rule": "Read the back. Fill the first open gap inside.",
       "type": "read",
       "path": [
-        [
-          0.2,
-          -0.7
-        ],
-        [
-          0.4,
-          -2.0
-        ]
+        [0.2, -0.7],
+        [0.4, -2.0]
       ]
     },
     "ROLB": {
-      "rule": "Outside linebacker. You are the force man \u2014 turn everything back inside and never get hooked. If it is a pass, you have the flat.",
+      "rule": "Force everything back inside. On a pass, take the flat.",
       "type": "read",
       "path": [
-        [
-          0.7,
-          -0.9
-        ]
+        [0.7, -0.9]
       ]
     },
     "LC": {
-      "rule": "Three yards off, outside the end. Nothing outside you and nothing behind you. Force it back in.",
+      "rule": "Force it back inside. Nothing gets outside or behind you.",
       "type": "read",
       "path": [
-        [
-          0.8,
-          -0.8
-        ]
+        [0.8, -0.8]
       ]
     },
     "RC": {
-      "rule": "Three yards off, outside the end. Nothing outside you and nothing behind you. Force it back in.",
+      "rule": "Force it back inside. Nothing gets outside or behind you.",
       "type": "read",
       "path": [
-        [
-          -0.8,
-          -0.8
-        ]
+        [-0.8, -0.8]
       ]
     },
     "FS": {
-      "rule": "Eight yards deep in the middle. Nobody gets behind you. Take the cut-off angle, not the chase angle.",
+      "rule": "Stay deep in the middle. Nobody gets behind you.",
       "type": "read",
       "path": [
-        [
-          0.0,
-          -1.6
-        ]
+        [0.0, -1.6]
       ]
     }
   },
   "coaching_points": [
-    "This is our base, so it is the front the kids should be able to line up in without being told. Nearly everything that hurts you at this age gets outside, and two extra defenders who can run beats two extra defenders who can only push.",
-    "The two outside linebackers are the reason this front works. They force everything back inside \u2014 if either one gets hooked and the ball gets outside him, it is a long run every time.",
-    "We give up a body inside to get it, so an offense that runs straight at the middle will find room. If they start hammering the A gaps, call Tight and put the fifth man back on the line.",
-    "The two inside linebackers are stacked behind the guards, not over the center, so neither one owns the middle by himself. Whichever one the ball declares to fills it, and the other takes the cutback \u2014 say it every practice or they both chase.",
-    "Nobody crosses the line before the snap. The linebackers read one step, then go."
+    "Everybody lines up in this without being told. It is our base.",
+    "The LOLB and ROLB make it work. If one gets hooked, it is a long run.",
+    "If they run up the middle on us, call Tight.",
+    "One inside backer fills, the other takes the cutback. Do not let both chase."
   ],
   "legal": "Four down linemen, four linebackers at three yards, and three defensive backs no closer than three yards. Comfortably inside every limit. No blitzing."
 }

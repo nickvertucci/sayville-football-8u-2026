@@ -1,6 +1,5 @@
 {
   "id": "sb-qb-sweep-r",
-  "order": 20,
   "formation": "split-backs",
   "name": "Split Formation - Z Right - 18 Sweep",
   "code": "19",
@@ -11,29 +10,14 @@
   "ball_carrier": "QB",
   "assignments": {
     "QB": {
-      "rule": "Take the snap and sweep right, flat and fast, behind the fullback. Turn up outside his block.",
+      "rule": "Keep it. Sweep right behind the FB.",
       "type": "run",
       "path": [
-        [
-          1.6,
-          -0.6
-        ],
-        [
-          6.0,
-          -0.8
-        ],
-        [
-          7.0,
-          0.2
-        ],
-        [
-          7.0,
-          2.6
-        ],
-        [
-          7.0,
-          6.0
-        ]
+        [1.6, -0.6],
+        [6.0, -0.8],
+        [7.0, 0.2],
+        [7.0, 2.6],
+        [7.0, 6.0]
       ]
     }
   },
@@ -44,10 +28,7 @@
         "man": "RDE",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ]
+          [2.6, 1.8]
         ]
       },
       "TB": {
@@ -62,10 +43,7 @@
         "man": "RDE",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ]
+          [2.6, 1.8]
         ]
       },
       "TB": {
@@ -80,10 +58,7 @@
         "man": "RDE",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ]
+          [2.6, 1.8]
         ]
       },
       "TB": {
@@ -94,8 +69,8 @@
     }
   },
   "coaching_points": [
-    "The quarterback keeps it every time — tell him before the snap, there is no read.",
-    "The fullback bubbles around the Y and takes the end. The tailback does not go with him — he stays home and doubles the man on our backside guard. He was never going to beat the ball to that edge, and the double is where he is worth something.",
-    "The quarterback stays behind the fullback until the block is made, then turns it up. Running past his blocker is how the sweep loses yards."
+    "The QB keeps it every time. No read.",
+    "The TB stays home and doubles on the backside. He cannot beat the ball to the edge.",
+    "The QB stays behind the FB until the block is made, then turns up."
   ]
 }

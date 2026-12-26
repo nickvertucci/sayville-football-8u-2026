@@ -1,6 +1,5 @@
 {
   "id": "sb-qb-sweep-l",
-  "order": 21,
   "formation": "split-backs",
   "name": "Split Formation - Z Left - 19 Sweep",
   "code": "20",
@@ -10,36 +9,18 @@
   "direction": "left",
   "ball_carrier": "QB",
   "alignment": {
-    "Z": [
-      -5.6,
-      -1.5
-    ]
+    "Z": [-5.6, -1.5]
   },
   "assignments": {
     "QB": {
-      "rule": "Take the snap and sweep left, flat and fast, behind the tailback. Turn up outside his block.",
+      "rule": "Keep it. Sweep left behind the TB.",
       "type": "run",
       "path": [
-        [
-          -1.6,
-          -0.6
-        ],
-        [
-          -6.0,
-          -0.8
-        ],
-        [
-          -7.0,
-          0.2
-        ],
-        [
-          -7.0,
-          2.6
-        ],
-        [
-          -7.0,
-          6.0
-        ]
+        [-1.6, -0.6],
+        [-6.0, -0.8],
+        [-7.0, 0.2],
+        [-7.0, 2.6],
+        [-7.0, 6.0]
       ]
     }
   },
@@ -50,10 +31,7 @@
         "man": "LDE",
         "how": "Bubble around the X",
         "via": [
-          [
-            -2.6,
-            1.8
-          ]
+          [-2.6, 1.8]
         ]
       },
       "FB": {
@@ -68,10 +46,7 @@
         "man": "LDE",
         "how": "Bubble around the X",
         "via": [
-          [
-            -2.6,
-            1.8
-          ]
+          [-2.6, 1.8]
         ]
       },
       "FB": {
@@ -86,10 +61,7 @@
         "man": "LDE",
         "how": "Bubble around the X",
         "via": [
-          [
-            -2.6,
-            1.8
-          ]
+          [-2.6, 1.8]
         ]
       },
       "FB": {
@@ -100,8 +72,8 @@
     }
   },
   "coaching_points": [
-    "The quarterback keeps it every time — tell him before the snap, there is no read.",
-    "The tailback bubbles around the X and takes the end. The fullback does not go with him — he stays home and doubles the man on our backside guard. He was never going to beat the ball to that edge, and the double is where he is worth something.",
-    "The quarterback stays behind the tailback until the block is made, then turns it up. Running past his blocker is how the sweep loses yards."
+    "The QB keeps it every time. No read.",
+    "The FB stays home and doubles on the backside. He cannot beat the ball to the edge.",
+    "The QB stays behind the TB until the block is made, then turns up."
   ]
 }

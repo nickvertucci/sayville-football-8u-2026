@@ -137,12 +137,12 @@ nav.desk { display: none; align-items: center; gap: 2px; height: 100%; }
 .drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 70;
   width: min(360px, 88vw); background: var(--panel); color: var(--ink);
-  border-left: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  border-left: 1px solid var(--line);
   overflow-y: auto; -webkit-overflow-scrolling: touch;
   transform: translateX(100%); transition: transform .22s ease;
 }
 .drawer[hidden] { display: block; }
-.drawer.open { transform: translateX(0); }
+.drawer.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
 @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
 .dtop {
   display: flex; align-items: center; justify-content: space-between;
@@ -273,10 +273,6 @@ h1.page { font-size: clamp(23px, 5vw, 33px); letter-spacing: -.5px; margin: 22px
 .fcard p { margin: 9px 0 0; font-size: 14.5px; color: var(--ink-2); }
 .fcard .fcall {
   display: inline-block; margin-top: 11px; font-size: 12.5px; color: var(--muted);
-}
-.fcard .fcall code {
-  font-weight: 700; color: var(--on-accent); background: var(--accent-solid);
-  border-radius: 4px; padding: 2px 7px; font-family: inherit;
 }
 
 /* Formation and defense cards on the home page carry an image, so the padding
@@ -808,10 +804,6 @@ table.xl.xl-plays td {
   padding: 5px 8px; min-width: 0;
 }
 .band-seg + .band-seg { border-left: 2px solid var(--on-accent); }
-.band-span {
-  position: absolute; right: 6px; bottom: 4px;
-  font-size: 10px; font-weight: 800; opacity: .8;
-}
 /* One column, and the rows share the pouch's height between them, however many
    there are, so eight rows and six rows both reach the foot of the window. */
 .band-body { flex: 1 1 auto; display: flex; flex-direction: column; }
@@ -1265,7 +1257,6 @@ table.xl.pk-plays td {
      the black background would leave nothing at all between the two names. */
   .band-seg + .band-seg { border-left: 1.5pt solid #fff !important;
                           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .band-span { font-size: 9px; opacity: 1; right: 5px; bottom: 3px; }
   .band-sub { font-size: 6.5pt; color: #000; border-bottom-color: #000;
               margin: 1px 0 0; padding: 0 3px; }
   /* Width sets the type here, not height: "Z Right - 18 Fake Sweep" is the
@@ -1469,7 +1460,6 @@ table.xl.pk-plays td {
 
 .plist { display: grid; gap: 12px; grid-template-columns: 1fr; }
 @media (min-width: 620px) { .plist { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-@media (min-width: 900px) { .plist { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 .pcard {
   display: block; text-decoration: none; color: var(--ink); background: var(--panel);
   border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
@@ -1482,7 +1472,7 @@ table.xl.pk-plays td {
 .pcard .thumb { background: #fff; border-bottom: 1px solid var(--line); }
 .pcard .thumb img { display: block; width: 100%; height: auto; }
 .pcard .body { padding: 11px 13px 13px; }
-.pcard h4 { margin: 0 0 7px; font-size: 16px; color: var(--accent-ink); }
+.pcard h4 { margin: 0; font-size: 16px; color: var(--accent-ink); }
 
 .favgrid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0,1fr)); margin-bottom: 6px; }
 @media (min-width: 560px) { .favgrid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
@@ -2514,7 +2504,7 @@ footer.site a { color: var(--accent-ink); }
     background: none !important; color: #000;
     border: 1px solid #000; border-radius: 0;
   }
-  .fcard .fcall code, .rb-toc b, .rb-num, .call, .tag, .ins-blk-tag {
+  .rb-toc b, .rb-num, .call, .tag, .ins-blk-tag {
     background: none; color: #000; padding: 0 4px; border: 1px solid #000;
   }
   .pcard .call { display: none; }

@@ -1,6 +1,5 @@
 {
   "id": "wb-toss-r",
-  "order": 9,
   "formation": "wishbone",
   "name": "Wishbone - 38 Toss",
   "code": "57",
@@ -16,54 +15,33 @@
   },
   "assignments": {
     "QB": {
-      "rule": "Quick pitch to the left halfback, then run the other way, to the left, like you still have it.",
+      "rule": "Pitch to the LH. Fake left.",
       "type": "rollout",
       "path": [
-        [
-          -0.8,
-          -0.3
-        ],
-        [
-          -4.6,
-          -0.1
-        ]
+        [-0.8, -0.3],
+        [-4.6, -0.1]
       ]
     },
     "RH": {
       "block": "lead",
       "target": "force",
-      "note": "Step at the dive first to hold their linebackers."
+      "note": "Fake the dive first."
     },
     "LH": {
-      "rule": "Run flat, outside and behind the quarterback, and catch the pitch on the run. Ahead of him is a fumble.",
+      "rule": "Catch the pitch on the run. Get outside the Y.",
       "type": "run",
       "path": [
-        [
-          3.4,
-          -0.4
-        ],
-        [
-          8.6,
-          -0.2
-        ],
-        [
-          9.2,
-          1.6
-        ],
-        [
-          9.2,
-          4.2
-        ],
-        [
-          9.2,
-          6.6
-        ]
+        [3.4, -0.4],
+        [8.6, -0.2],
+        [9.2, 1.6],
+        [9.2, 4.2],
+        [9.2, 6.6]
       ]
     }
   },
   "coaching_points": [
-    "The pitch goes early. A quarterback who waits to be tackled first will pitch it on the ground.",
-    "This is not a read at this age — tell him before the snap that he is pitching it.",
-    "The fullback and the right halfback both go to the edge. The left halfback stays behind them and turns up in the alley."
+    "The pitch goes early. A QB who waits gets tackled with it.",
+    "Tell the QB before the snap: he is pitching it. No read.",
+    "The FB and the RH lead. The LH stays behind them."
   ]
 }

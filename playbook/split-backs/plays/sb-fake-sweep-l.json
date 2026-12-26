@@ -1,6 +1,5 @@
 {
   "id": "sb-fake-sweep-l",
-  "order": 23,
   "formation": "split-backs",
   "name": "Split Formation - Z Left - Fake Toss - 19 Sweep",
   "code": "21",
@@ -10,58 +9,28 @@
   "direction": "left",
   "ball_carrier": "QB",
   "alignment": {
-    "Z": [
-      -5.6,
-      -1.5
-    ]
+    "Z": [-5.6, -1.5]
   },
   "assignments": {
     "QB": {
-      "rule": "Fake the handoff to the fullback, then roll back left and sweep it, flat and fast, behind the tailback. Turn up outside his block.",
+      "rule": "Fake to the FB. Sweep left behind the TB.",
       "type": "run",
       "path": [
-        [
-          1.4,
-          -0.9
-        ],
-        [
-          0.0,
-          -1.5
-        ],
-        [
-          -4.2,
-          -1.3
-        ],
-        [
-          -7.0,
-          0.2
-        ],
-        [
-          -7.0,
-          2.6
-        ],
-        [
-          -7.0,
-          6.0
-        ]
+        [1.4, -0.9],
+        [0.0, -1.5],
+        [-4.2, -1.3],
+        [-7.0, 0.2],
+        [-7.0, 2.6],
+        [-7.0, 6.0]
       ]
     },
     "FB": {
-      "rule": "Take the fake from the quarterback and run hard to the right like you have the ball. Sell it all the way — you are the reason the defense goes the wrong way.",
+      "rule": "Take the fake. Run right like you have it.",
       "type": "fake",
       "path": [
-        [
-          -0.6,
-          1.3
-        ],
-        [
-          1.8,
-          1.6
-        ],
-        [
-          5.6,
-          2.0
-        ]
+        [-0.6, 1.3],
+        [1.8, 1.6],
+        [5.6, 2.0]
       ]
     }
   },
@@ -70,23 +39,17 @@
       "TB": {
         "block": "man",
         "man": "LOLB",
-        "how": "Bubble out around the left tight end",
+        "how": "Bubble around the X",
         "via": [
-          [
-            -3.4,
-            2.0
-          ],
-          [
-            -3.6,
-            4.2
-          ]
+          [-3.4, 2.0],
+          [-3.6, 4.2]
         ]
       }
     }
   },
   "coaching_points": [
-    "The fake has to look real: the quarterback puts the ball at the fullback's belly and pulls it back out.",
-    "The fullback's fake is the play. If he jogs, nobody follows him and the defense is waiting on the left.",
-    "After the fake the quarterback gets back to the left fast, stays behind the tailback until the block is made, then turns it up."
+    "The FB's fake is the play. He has to sprint it.",
+    "The QB puts the ball at the FB's belly, then pulls it out.",
+    "The QB stays behind the TB until the block is made, then turns up."
   ]
 }

@@ -1,6 +1,5 @@
 {
   "id": "tr-te-out-r",
-  "order": 15,
   "formation": "trips",
   "name": "Trips - Right - Y Slant Pass Right",
   "code": "49",
@@ -11,32 +10,23 @@
   "ball_carrier": "Y",
   "assignments": {
     "Y": {
-      "rule": "Take one step up, then slant out flat toward the right sideline, almost along the line of scrimmage. Look for the ball right away.",
+      "rule": "One step up. Slant flat right. Look for the ball.",
       "type": "pass",
       "path": [
-        [
-          0.8,
-          0.6
-        ],
-        [
-          4.6,
-          1.1
-        ]
+        [0.8, 0.6],
+        [4.6, 1.1]
       ]
     },
     "QB": {
-      "rule": "Take the snap, take one step and throw to the right tight end as he slants out. If he is covered, tuck it and run.",
+      "rule": "One step. Throw to the Y. If covered, run.",
       "type": "pass",
       "path": [
-        [
-          0.0,
-          -0.6
-        ]
+        [0.0, -0.6]
       ]
     }
   },
   "coaching_points": [
-    "The fullback, widest, goes vertical and takes the corner with him. The slant stays flat underneath.",
-    "The slot screens. The tailback pass blocks. If the tight end is covered, tuck it and run."
+    "The Y slants flat, almost on the line. Any deeper and he meets the linebackers.",
+    "Throw as soon as the Y clears the end. If he is covered, run."
   ]
 }

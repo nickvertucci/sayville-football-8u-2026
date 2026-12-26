@@ -1,6 +1,5 @@
 {
   "id": "sg-qb-sweep-l",
-  "order": 3,
   "formation": "shotgun",
   "name": "Shotgun - Z Left - 19 Sweep",
   "code": "35",
@@ -10,46 +9,25 @@
   "direction": "left",
   "ball_carrier": "QB",
   "alignment": {
-    "Z": [
-      -5.6,
-      -1.5
-    ]
+    "Z": [-5.6, -1.5]
   },
   "assignments": {
     "QB": {
-      "rule": "Catch the snap and sweep left, flat and fast, behind the tailback. Turn up outside his block.",
+      "rule": "Catch the snap. Sweep left behind the TB.",
       "type": "run",
       "path": [
-        [
-          -1.8,
-          0.4
-        ],
-        [
-          -6.0,
-          1.2
-        ],
-        [
-          -7.0,
-          3.4
-        ],
-        [
-          -7.0,
-          6.0
-        ],
-        [
-          -7.0,
-          9.5
-        ],
-        [
-          -7.0,
-          12.0
-        ]
+        [-1.8, 0.4],
+        [-6.0, 1.2],
+        [-7.0, 3.4],
+        [-7.0, 6.0],
+        [-7.0, 9.5],
+        [-7.0, 12.0]
       ]
     }
   },
   "coaching_points": [
-    "The quarterback keeps it every time — tell him before the snap, there is no read.",
-    "The fullback's fake is the play. If he jogs, nobody follows him and the defense is waiting at the edge.",
-    "The quarterback stays behind the tailback until the block is made, then turns it up. Running past his blocker is how the sweep loses yards."
+    "The QB keeps it every time. No read.",
+    "Both backs lead. The QB is behind them, not beside them.",
+    "The QB stays behind the TB until the block is made, then turns up."
   ]
 }

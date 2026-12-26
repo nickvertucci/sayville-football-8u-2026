@@ -5,7 +5,7 @@
   "call": "Tight",
   "family": "Against a team running inside",
   "summary": "The answer to a team running downhill at the middle. Five down linemen cover the offensive line, three linebackers fill, and a free safety cleans up anything that gets through.",
-  "notes": "Five down linemen: the nose tackle head up on the center, both tackles head up on the guards, and both ends in the gap outside our tackle \u2014 split the difference between the tackle and the man outside him. Three linebackers at three yards. Two corners and a free safety. This is the Base 4-4 with the fourth linebacker traded back for a nose tackle, so nobody is uncovered inside.",
+  "notes": "Five down linemen: the nose tackle head up on the center, both tackles head up on the guards, and both ends in the gap outside our tackle — split the difference between the tackle and the man outside him. Three linebackers at three yards. Two corners and a free safety. This is the Base 4-4 with the fourth linebacker traded back for a nose tackle, so nobody is uncovered inside.",
   "roles": {
     "LDE": "DL",
     "LDT": "DL",
@@ -20,50 +20,17 @@
     "FS": "DB"
   },
   "alignment": {
-    "LDE": [
-      -3.5,
-      0.8
-    ],
-    "LDT": [
-      -1.4,
-      0.8
-    ],
-    "NT": [
-      0.0,
-      0.8
-    ],
-    "RDT": [
-      1.4,
-      0.8
-    ],
-    "RDE": [
-      3.5,
-      0.8
-    ],
-    "LOLB": [
-      -3.2,
-      3.0
-    ],
-    "MLB": [
-      0.0,
-      3.0
-    ],
-    "ROLB": [
-      3.2,
-      3.0
-    ],
-    "LC": [
-      -9.0,
-      3.0
-    ],
-    "RC": [
-      9.0,
-      3.0
-    ],
-    "FS": [
-      0.0,
-      8.0
-    ]
+    "LDE": [-3.5, 0.8],
+    "LDT": [-1.4, 0.8],
+    "NT": [0.0, 0.8],
+    "RDT": [1.4, 0.8],
+    "RDE": [3.5, 0.8],
+    "LOLB": [-3.2, 3.0],
+    "MLB": [0.0, 3.0],
+    "ROLB": [3.2, 3.0],
+    "LC": [-9.0, 3.0],
+    "RC": [9.0, 3.0],
+    "FS": [0.0, 8.0]
   },
   "position_names": {
     "LDE": "Left defensive end",
@@ -77,134 +44,91 @@
   },
   "assignments": {
     "LDE": {
-      "rule": "Contain. Rush his outside shoulder, keep your outside arm free. Nothing gets outside you.",
+      "rule": "Contain. Keep your outside arm free. Nothing gets outside you.",
       "type": "attack",
       "path": [
-        [
-          -0.5,
-          -1.4
-        ]
+        [-0.5, -1.4]
       ]
     },
     "LDT": {
-      "rule": "Attack the inside shoulder of the man over you and squeeze the gap to your inside. Do not run around him.",
+      "rule": "Attack your man's inside shoulder. Squeeze the inside gap.",
       "type": "attack",
       "path": [
-        [
-          0.4,
-          -1.4
-        ]
+        [0.4, -1.4]
       ]
     },
     "NT": {
-      "rule": "Head up on the center. Two hands on his chest, get your pads under his, then work to whichever side the ball goes.",
+      "rule": "Get under the center. Drive him back. Go to the ball.",
       "type": "attack",
       "path": [
-        [
-          0.0,
-          -1.5
-        ]
+        [0.0, -1.5]
       ]
     },
     "RDT": {
-      "rule": "Attack the inside shoulder of the man over you and squeeze the gap to your inside. Do not run around him.",
+      "rule": "Attack your man's inside shoulder. Squeeze the inside gap.",
       "type": "attack",
       "path": [
-        [
-          -0.4,
-          -1.4
-        ]
+        [-0.4, -1.4]
       ]
     },
     "RDE": {
-      "rule": "Contain. Rush his outside shoulder, keep your outside arm free. Nothing gets outside you.",
+      "rule": "Contain. Keep your outside arm free. Nothing gets outside you.",
       "type": "attack",
       "path": [
-        [
-          0.5,
-          -1.4
-        ]
+        [0.5, -1.4]
       ]
     },
     "LOLB": {
-      "rule": "Three yards deep. Read the back on your side. Ball to you, fill the first open gap inside. Ball away, chase flat down the line and never quit.",
+      "rule": "Read the back. Ball to you: fill inside. Ball away: chase.",
       "type": "read",
       "path": [
-        [
-          -0.3,
-          -0.6
-        ],
-        [
-          -0.6,
-          -2.0
-        ]
+        [-0.3, -0.6],
+        [-0.6, -2.0]
       ]
     },
     "MLB": {
-      "rule": "Three yards deep over the center. You make the call and you fill the first open gap. Step downhill \u2014 do not drift sideways.",
+      "rule": "Make the call. Step downhill. Fill the first open gap.",
       "type": "read",
       "path": [
-        [
-          0.0,
-          -0.6
-        ],
-        [
-          0.0,
-          -2.0
-        ]
+        [0.0, -0.6],
+        [0.0, -2.0]
       ]
     },
     "ROLB": {
-      "rule": "Three yards deep. Read the back on your side. Ball to you, fill the first open gap inside. Ball away, chase flat down the line and never quit.",
+      "rule": "Read the back. Ball to you: fill inside. Ball away: chase.",
       "type": "read",
       "path": [
-        [
-          0.3,
-          -0.6
-        ],
-        [
-          0.6,
-          -2.0
-        ]
+        [0.3, -0.6],
+        [0.6, -2.0]
       ]
     },
     "LC": {
-      "rule": "Three yards off, outside the end. Nothing outside you and nothing behind you. Force it back in.",
+      "rule": "Force it back inside. Nothing gets outside or behind you.",
       "type": "read",
       "path": [
-        [
-          0.8,
-          -0.8
-        ]
+        [0.8, -0.8]
       ]
     },
     "RC": {
-      "rule": "Three yards off, outside the end. Nothing outside you and nothing behind you. Force it back in.",
+      "rule": "Force it back inside. Nothing gets outside or behind you.",
       "type": "read",
       "path": [
-        [
-          -0.8,
-          -0.8
-        ]
+        [-0.8, -0.8]
       ]
     },
     "FS": {
-      "rule": "Eight yards deep. You are the last man \u2014 nobody gets behind you. Take the cut-off angle, not the chase.",
+      "rule": "Last man. Nobody gets behind you.",
       "type": "read",
       "path": [
-        [
-          0.0,
-          -1.6
-        ]
+        [0.0, -1.6]
       ]
     }
   },
   "coaching_points": [
-    "Call this when they are winning the middle. The Base 4-4 leaves the guards uncovered on purpose; the moment a team makes us pay for it, the nose tackle goes back in and this is the front.",
-    "Every down lineman has a gap and nothing else. The moment one of them chases the ball instead of holding his gap, we give up the play we were built to stop.",
-    "Contain is the whole job for the ends. A back who gets outside our end at this age usually scores \u2014 teach them to keep the outside arm free and squeeze everything in.",
-    "Linebackers read the back closest to them, not the ball. The ball lies to them; the blocking does not.",
-    "Nobody may cross the line before the snap. Blitzing is illegal at this age, so the linebackers wait, read one step, then attack downhill."
+    "Call this when they are winning the middle.",
+    "Every down lineman holds his gap. Nobody chases the ball.",
+    "Linebackers read the nearest back, not the ball.",
+    "No blitzing. Read one step, then go."
   ],
   "legal": "Five down linemen (cap is six), three linebackers at three yards (minimum is three at two yards), and all three defensive backs at three yards or deeper (minimum is two). No blitzing."
 }

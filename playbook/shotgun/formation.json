@@ -1,56 +1,23 @@
 {
   "id": "shotgun",
-  "order": 4,
+  "order": 3,
   "name": "Shotgun",
   "family": "Shotgun",
-  "summary": "The quarterback five yards deep with a back on each side of him and the slot just outside the tight end. A passing look: the quarterback sees the field and has room to throw before anybody reaches him.",
-  "personnel": "11 players, 2 tight ends, quarterback, 2 backs, 1 slot",
-  "notes": "Both ends are tight on the line and the slot is just outside the tight end, one step off the line, which keeps seven on the line. The quarterback takes the snap five yards deep, and the two backs stand level with him, two yards either side, where they can step up and pick up the rush. The 3-back is the tailback (odd holes) and the 2-back is the fullback (even holes). The call names the slot's side every time — Slot Right or Slot Left.",
+  "summary": "QB five yards deep with a back on each side. Room to throw.",
+  "personnel": "2 ends, Z, QB, FB, TB",
+  "notes": "X and Y tight. Z just outside the end, one step off the line. QB at five yards, TB on his left and FB on his right, level with him.",
   "alignment": {
-    "X": [
-      -4.2,
-      -0.5
-    ],
-    "LT": [
-      -2.8,
-      -0.5
-    ],
-    "LG": [
-      -1.4,
-      -0.5
-    ],
-    "C": [
-      0.0,
-      -0.5
-    ],
-    "RG": [
-      1.4,
-      -0.5
-    ],
-    "RT": [
-      2.8,
-      -0.5
-    ],
-    "Y": [
-      4.2,
-      -0.5
-    ],
-    "Z": [
-      5.6,
-      -1.5
-    ],
-    "QB": [
-      0.0,
-      -5.0
-    ],
-    "TB": [
-      -2.0,
-      -5.0
-    ],
-    "FB": [
-      2.0,
-      -5.0
-    ]
+    "X": [-4.2, -0.5],
+    "LT": [-2.8, -0.5],
+    "LG": [-1.4, -0.5],
+    "C": [0.0, -0.5],
+    "RG": [1.4, -0.5],
+    "RT": [2.8, -0.5],
+    "Y": [4.2, -0.5],
+    "Z": [5.6, -1.5],
+    "QB": [0.0, -5.0],
+    "TB": [-2.0, -5.0],
+    "FB": [2.0, -5.0]
   },
   "eligible": [
     "X",
@@ -64,5 +31,10 @@
     "1": "QB",
     "2": "FB",
     "3": "TB"
-  }
+  },
+  "coaching_notes": [
+    "Count seven on the line every snap. The flag here is the Z creeping up onto it.",
+    "Rep the snap first. A bad one ends the play.",
+    "The call names the side the Z is on: Z Right or Z Left."
+  ]
 }

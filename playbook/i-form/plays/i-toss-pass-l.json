@@ -1,6 +1,5 @@
 {
   "id": "i-toss-pass-l",
-  "order": 24,
   "formation": "i-form",
   "name": "I Formation - Z Left - 39 Toss Pass",
   "code": "16",
@@ -10,10 +9,7 @@
   "direction": "left",
   "ball_carrier": "X",
   "alignment": {
-    "Z": [
-      -5.6,
-      -1.5
-    ]
+    "Z": [-5.6, -1.5]
   },
   "pitch": {
     "from": "QB",
@@ -22,82 +18,45 @@
   },
   "assignments": {
     "QB": {
-      "rule": "Pitch it exactly the way you pitch the toss, then run right like you still have it. Do not turn and watch the throw.",
+      "rule": "Pitch to the TB. Fake right.",
       "type": "rollout",
       "path": [
-        [
-          0.8,
-          -0.3
-        ],
-        [
-          4.6,
-          -0.1
-        ]
+        [0.8, -0.3],
+        [4.6, -0.1]
       ]
     },
     "TB": {
-      "rule": "Catch the pitch and run the toss. At our tight end, pull up behind the line and throw it flat to the tight end in front of you.",
+      "rule": "Catch the pitch. Stop behind the line. Throw to the X.",
       "type": "pass",
       "path": [
-        [
-          -2.2,
-          0.7
-        ],
-        [
-          -5.0,
-          1.2
-        ],
-        [
-          -6.4,
-          2.6
-        ],
-        [
-          -6.6,
-          3.9
-        ]
+        [-2.2, 0.7],
+        [-5.0, 1.2],
+        [-6.4, 2.6],
+        [-6.6, 3.9]
       ]
     },
     "X": {
-      "rule": "Block the end the way you do on the toss, then slant out flat toward the sideline, almost on the line. Look for the ball right away.",
+      "rule": "Block the end first. Slant flat left. Look for the ball.",
       "type": "pass",
       "path": [
-        [
-          -0.8,
-          0.6
-        ],
-        [
-          -5.0,
-          1.2
-        ]
+        [-0.8, 0.6],
+        [-5.0, 1.2]
       ]
     },
     "FB": {
-      "rule": "Bubble outside our end the same as the toss and take the first man out there. He is the one who gets to the thrower.",
+      "rule": "Bubble around the X. Block the first man.",
       "type": "block",
       "path": [
-        [
-          -2.6,
-          0.6
-        ],
-        [
-          -5.0,
-          1.6
-        ],
-        [
-          -6.6,
-          3.2
-        ],
-        [
-          -7.0,
-          4.4
-        ]
-      ]
+        [-4.8, 1.3],
+        [-5.2, 3.5],
+        [-7.0, 4.4]
+      ],
+      "curve": true
     }
   },
   "coaching_points": [
-    "Everything is the toss until he pulls up. Same pitch, same path, same speed -- a tailback who slows down to throw has told them.",
-    "He throws from behind the line. Crossing it is a penalty, so drill the pull-up, not the arm.",
-    "The tight end blocks the end first, then slants out flat, almost on the line. It is a three-yard throw and it should never be more than that.",
-    "Call it after the toss has hurt them, on first or second down, where an incompletion costs nothing."
+    "Same pitch, same path, same speed as the Toss. Slowing down gives it away.",
+    "Throw from behind the line. Crossing it first is a penalty.",
+    "Call it after the Toss has worked, on first or second down."
   ]
 }

@@ -1,6 +1,5 @@
 {
   "id": "i-sl-sweep-l",
-  "order": 13,
   "formation": "i-form",
   "name": "I Formation - Z Right - Z Sweep Left",
   "code": "5",
@@ -11,57 +10,30 @@
   "ball_carrier": "Z",
   "assignments": {
     "Z": {
-      "rule": "At the snap run flat across the backfield, take the handoff at full speed and get to the left edge. Turn up in the alley behind the fullback.",
+      "rule": "No motion. Take the handoff. Sweep left.",
       "type": "run",
       "path": [
-        [
-          -4.0,
-          -0.8
-        ],
-        [
-          -7.0,
-          -1.0
-        ],
-        [
-          -11.5,
-          -0.8
-        ],
-        [
-          -13.6,
-          0.6
-        ],
-        [
-          -14.0,
-          2.2
-        ],
-        [
-          -14.0,
-          5.2
-        ],
-        [
-          -14.0,
-          8.2
-        ]
+        [-4.0, -0.8],
+        [-7.0, -1.0],
+        [-11.5, -0.8],
+        [-13.6, 0.6],
+        [-14.0, 2.2],
+        [-14.0, 5.2],
+        [-14.0, 8.2]
       ]
     },
     "QB": {
-      "rule": "Hand the ball to the slot as he runs past you, then fake the handoff to the tailback going right.",
+      "rule": "Hand to the Z as he crosses. Fake right.",
       "type": "fake",
       "path": [
-        [
-          0.4,
-          -0.5
-        ],
-        [
-          1.2,
-          -1.4
-        ]
+        [0.4, -0.5],
+        [1.2, -1.4]
       ]
     }
   },
   "coaching_points": [
-    "The slot runs flat and fast across the backfield. The handoff is at full speed, so the quarterback just puts it in his belly.",
-    "After the handoff the quarterback carries out his fake to the tailback going right. It is what holds the backside.",
-    "The fullback bubbles out ahead of the slot and takes the corner. The slot stays behind him and turns up in the alley."
+    "No motion. The runner stays in his stance until the snap.",
+    "Handoff at full speed. The QB just puts it in his belly.",
+    "The Z stays behind the FB and turns up inside his block."
   ]
 }

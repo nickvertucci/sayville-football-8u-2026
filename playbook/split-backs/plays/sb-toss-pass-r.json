@@ -1,6 +1,5 @@
 {
   "id": "sb-toss-pass-r",
-  "order": 33,
   "formation": "split-backs",
   "name": "Split Formation - Z Right - 38 Toss Pass",
   "code": "31",
@@ -16,78 +15,44 @@
   },
   "assignments": {
     "QB": {
-      "rule": "Pitch it exactly the way you pitch the toss, then run left like you still have it. Do not turn and watch the throw.",
+      "rule": "Pitch to the TB. Fake left.",
       "type": "rollout",
       "path": [
-        [
-          -0.8,
-          -0.3
-        ],
-        [
-          -4.6,
-          -0.1
-        ]
+        [-0.8, -0.3],
+        [-4.6, -0.1]
       ]
     },
     "TB": {
-      "rule": "Catch the pitch and run the toss. At our tight end, pull up behind the line and throw it flat to the tight end in front of you.",
+      "rule": "Catch the pitch. Stop behind the line. Throw to the Y.",
       "type": "pass",
       "path": [
-        [
-          3.4,
-          -0.4
-        ],
-        [
-          8.0,
-          -0.2
-        ],
-        [
-          8.4,
-          2.3
-        ]
+        [3.4, -0.4],
+        [8.0, -0.2],
+        [8.4, 2.3]
       ]
     },
     "Y": {
-      "rule": "Block the end the way you do on the toss, then slant out flat toward the sideline, almost on the line. Look for the ball right away.",
+      "rule": "Block the end first. Slant flat right. Look for the ball.",
       "type": "pass",
       "path": [
-        [
-          0.8,
-          0.6
-        ],
-        [
-          5.0,
-          1.2
-        ]
+        [0.8, 0.6],
+        [5.0, 1.2]
       ]
     },
     "FB": {
-      "rule": "Step at the dive, then bubble outside our end and take the first man out there. He is the one who gets to the thrower.",
+      "rule": "Fake the dive. Bubble around the Y. Block the first man.",
       "type": "block",
       "path": [
-        [
-          0.8,
-          0.4
-        ],
-        [
-          3.2,
-          1.0
-        ],
-        [
-          5.0,
-          3.0
-        ],
-        [
-          5.6,
-          5.0
-        ]
-      ]
+        [2.6, 1.8],
+        [3.0, 4.0],
+        [5.6, 5.0]
+      ],
+      "curve": true
     }
   },
   "coaching_points": [
-    "Everything is the toss until he pulls up. Same pitch, same path, same speed -- a back who slows down to throw has told them.",
-    "He throws from behind the line. Crossing it is a penalty, so drill the pull-up, not the arm.",
-    "The tight end blocks the end first, then slants out flat, almost on the line. It is a three-yard throw and it should never be more than that.",
-    "The split man keeps blocking out there exactly as he does on the toss. That block is what the defence is reading while the end gets loose."
+    "Same pitch, same path, same speed as the Toss. Slowing down gives it away.",
+    "Throw from behind the line. Crossing it first is a penalty.",
+    "Call it after the Toss has worked, on first or second down."
   ]
 }

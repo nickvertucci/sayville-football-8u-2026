@@ -103,7 +103,7 @@ and `I Formation Z Left 37 Handoff` is the same handoff to the left.
 | `I Formation Z Right 22 Handoff` / `Z Left 23 Handoff` | I Formation - Z Right - 22 Handoff / Z Left - 23 Handoff | fullback, A gap, on the snap |
 | `I Formation Z Right X Sweep Right` / `Z Left Y Sweep Left` | I Formation - Z Right - X Sweep Right / Z Left - Y Sweep Left | the backside tight end on an end-around, all the way outside |
 | `I Formation Z Right Y Slant Pass Right` / `Z Left X Slant Pass Left` | I Formation - Z Right - Y Slant Pass Right / Z Left - X Slant Pass Left | the play-side tight end, flat out along the line |
-| `I Formation Z Right Z Sweep Left` / `Z Left Z Sweep Right` | I Formation - Z Right - Z Sweep Left / Z Left - Z Sweep Right | the slot, lined up one way and flat across the backfield the other |
+| `I Formation Z Right Z Sweep Left` / `Z Left Z Sweep Right` | I Formation - Z Right - Z Sweep Left / Z Left - Z Sweep Right | the Z, lined up one way and flat across the backfield the other |
 | `I Formation Z Right 38 Toss` / `Z Left 39 Toss` | I Formation - Z Right - 38 Toss / Z Left - 39 Toss | tailback, pitched wide and outside the tight end |
 | `I Formation Z Right 38 Toss Pass` / `Z Left 39 Toss Pass` | I Formation - Z Right - 38 Toss Pass / Z Left - 39 Toss Pass | the same pitch, and the tailback pulls up behind the line and throws |
 
@@ -247,38 +247,57 @@ yards of open grass on the split side, so `26` belongs in `Tight Right` and `27`
 | `Single Back Tight Right Wing Right 28 Toss` / `Tight Left Wing Left 29 Toss` | Single Back - Tight Right Wing Right - 28 Toss | pitched wide behind the tight end and the wing |
 | `Single Back Tight Right Wing Left Y Slant Pass Right` / `Tight Left Wing Right X Slant Pass Left` | Single Back - Tight Right Wing Left - Y Slant Pass Right | the tight end flat along the line, both backs in to protect |
 
+### Wildcat: snap + wings + hole + play word
+
+The man who runs it takes the snap. The words in front of the play say who that is and
+who the two wings are.
+
+| Phrase | What it sets |
+|---|---|
+| `Wildcat 2` / `Wildcat 3` / `Wildcat Z` | who takes the snap: FB, TB or Z |
+| `Z 1 Right` / `Z 1 Left` | the wings are the Z and the QB, on that side |
+| `3 1 Right` / `3 1 Left` | the wings are the TB and the QB, when the Z takes the snap |
+
+| Call | Reads as |
+|---|---|
+| `Wildcat 2 Z 1 Right 28 Sweep` / `Z 1 Left 29 Sweep` | the FB takes the snap and sweeps behind both wings |
+| `Wildcat 3 Z 1 Right 38 Sweep` / `Z 1 Left 39 Sweep` | the TB takes the snap and sweeps behind both wings |
+| `Wildcat Z 3 1 Right Z Sweep Right` / `3 1 Left Z Sweep Left` | the Z takes the snap and sweeps behind both wings |
+
 ## Formations
 
-Seven formations, 66 plays, in teaching order. Every numbered run is one of four
-blocking families — Smash, Dive, Power, Toss — plus Sweep when the
-quarterback, the slot or a tight end is coming across, and Protect on a dropback.
+Eight formations, 72 plays, every one with a right and a left.
 
-| # | Formation | Plays | What it is for |
-|---|---|---|---|
-| 1 | **I Formation** | 16 | Base offense. Fullback and tailback stacked behind the quarterback. Power, both Smashes, the tight-end sweep, the slot sweep, the toss, the toss pass and the tight-end slant out, both ways. |
-| 2 | **Wishbone** | 8 | Three backs, no slot. Fullback Smash and Dive, halfback Power and Toss, both ways. |
-| 3 | **Split Formation** | 16 | Two backs at even depth and a slot just outside the tight end. Toss, the toss pass off it, Power, QB sweep, fake sweep, slot sweep, TE sweep and the tight-end slant out, both ways. |
-| 4 | **Shotgun** | 6 | The quarterback five yards deep with a back either side. The tight-end slant out, the QB sweep and the RB toss, both ways. |
-| 5 | **Trips** | 8 | Empty backfield. Backs 2, 3 and 4 bunched to one side (fullback, tailback, slot). QB sweep, the quick pass, TE sweep and slant out, both ways. |
-| 6 | **Power I** | 4 | The I Formation with the slot brought in behind the fullback. Smash with two lead blockers in the same gap, and Toss, both ways. |
-| 7 | **Single Back** | 8 | One back, one end tight and one split away with the Z outside him, and a wing. Power, Smash, Toss and the tight-end slant out, both ways. Every run is the fullback. |
+| # | Formation | Plays | Numbers | What it is for |
+|---|---|---|---|---|
+| 1 | **I Formation** | 16 | 1–16 | Base offense. FB and TB stacked behind the QB. |
+| 2 | **Split Formation** | 16 | 17–32 | Edge offense. A back on each side of the QB. |
+| 3 | **Shotgun** | 6 | 33–38 | QB five yards deep with a back on each side. |
+| 4 | **Power I** | 4 | 39–42 | The I with the Z behind the FB. Two lead blockers. |
+| 5 | **Trips** | 8 | 43–50 | TB, Z and one end wide to one side. FB behind the QB. |
+| 6 | **Wishbone** | 8 | 51–58 | Three backs, no Z. |
+| 7 | **Single Back** | 8 | 59–66 | One back, one end split wide, the TB on the wing. Every run is the FB. |
+| 8 | **Wildcat** | 6 | 71–76 | Direct snap to the FB, TB or Z behind two wings. All sweeps. |
 
-**Six of the seven are two-tight-end and downhill**, so the blocking language carries
-across them: "block down on the first defender inside you" means the same thing in all
-six. That is the reason to carry related looks rather than unrelated offenses.
+### The order of the book
 
-**The Single Back is the one that breaks it, deliberately.** One end splits away, and a
-split end cannot block down — so the C gap on that side is five yards of grass rather
-than a hole, and every run in the formation goes at the tight end instead. That is a
-real cost and it buys a real thing: two receivers wide on one side against a defense
-built to stop the run. Keep it off the call sheet until the boys can line up in it
-without being told.
+Every formation reads the same way, on the site, in the menu, in print and in
+`PLAYBOOK.md`:
 
-**None of them is symmetric, so every left-handed play is written by hand.** The slot
-sits split to the right unless a play moves him, so flipping a play would flip his path
-while leaving him aligned on the same side. A left-handed play that needs him on the
-left moves him and says so in the call — the I Formation's `Z Left 37 Handoff`, the
-Split Formation's `Z Left 29 Toss` — each the mirror of its right-hand play.
+1. **Handoffs**, then **Tosses**, then **Sweeps**, then **Passes**.
+2. Inside each group, from the center out: the 2 hole before the 6 hole.
+3. Right, then its left.
+
+The build works this out from the call. Nobody types it, so it cannot drift. The play
+**number** is a separate thing: it is what is on the wristbands, and it never changes.
+
+**The Single Back breaks the two-tight-end rule on purpose.** One end splits away, and a
+split end cannot block down, so every run in it goes at the tight end. The build rejects
+it the other way round.
+
+**Every left-handed play is written by hand.** The Z starts on the right, so a left play
+moves him and says so in the call: `Z Left 37 Handoff`. The build checks that both
+halves of every pair exist.
 
 ## Defense
 
@@ -315,7 +334,7 @@ someone a link to exactly the play you mean.
 | `index.html` | Home: the formations, the install advice, the calling language |
 | `calls.html` | **Call sheet** — the whole book on one sheet: a block per formation by scheme and side, the possession script down the right, the packages and what each calls, a blank field to draw on, and the base eleven with every package's substitutions under it. Defense is the second tab |
 | `wristbands.html` | **Wristbands** — every callable play by number, three 5″ × 3″ pouches to a band, one band to a sheet, cut on the dashes |
-| `f-<formation>.html` | One formation: its notes and its plays |
+| `f-<formation>.html` | One formation: its notes, then Handoffs, Tosses, Sweeps and Passes, right beside left |
 | `install.html` | **Install schedule** — a month calendar of the practices, generated from `install.json` |
 | `install-<n>.html` | One practice: what goes in, and the run of practice block by block |
 | `rules.html` | **The league rulebook, verbatim**, generated from `rulebook/*.txt` |
@@ -362,7 +381,7 @@ number.
 ## Printing
 
 - **Print playbook** (home page) → every play against the 4-4, one diagram
-  per landscape letter sheet — 18 pages, the same sheet each play prints from its own page.
+  per landscape letter sheet — 72 pages, the same sheet each play prints from its own page.
 - **Print** (on any play or front page) → that one card, one landscape sheet.
 - **Print** (on the depth chart) → two portrait sheets, offense then defense, each with
   every column on it. One goes in each coordinator's pocket.
@@ -377,14 +396,14 @@ print layout or adds text to a card.
 
 Each card is exactly one page box tall and lays itself out as a column: the header,
 assignments and coaching points take the room they need and the diagram takes whatever is
-left. A play with four coaching points therefore gets a bigger picture than one with five,
+left. A play with fewer words therefore gets a bigger picture,
 and no card can push past the page, because the only thing on it that can stretch is the
 part that can afford to shrink.
 
 Individual cards are standalone SVGs under `playbook/<formation>/cards/` if you want to
 drop one into a practice plan. Two versions of each:
 
-- `<play>.svg` — the full card, name and call in the header, assignments printed on it.
+- `<play>.svg` — the full card, name in the header, assignments printed on it.
 - `<play>-field.svg` — the diagram alone, used by the website.
 
 ## Building
@@ -393,6 +412,7 @@ drop one into a practice plan. Two versions of each:
 python generator/dev.py               # the site at http://localhost:8000, rebuilt as you edit
 python generator/render.py            # rebuild cards, site, READMEs, PLAYBOOK.md
 python generator/render.py --check    # validate the JSON only, write nothing
+python generator/test_assignments.py  # prove every assignment is short and uses the diagram's labels
 python generator/test_calls.py        # prove the call check still rejects a wrong call
 python generator/test_print_pages.py  # prove every card still prints on one sheet
 python generator/test_rulebook.py     # prove the rules page still quotes the rulebook exactly
@@ -414,7 +434,7 @@ JSON file is something you can read instead of a blank tab.
 The generator writes LF line endings on every platform, so a build on Windows produces
 the same bytes as a build on Linux. It has to: the `?v=` cache-buster on each card is a
 hash of that card's bytes, so a CRLF build would stamp a hash that does not match the
-file the site actually serves, and would rewrite all 71 pages on every build.
+file the site actually serves, and would rewrite every page on every build.
 
 ## Adding or changing plays
 
@@ -428,7 +448,7 @@ number per play across the whole book — `#7`, not `#I-7` — because a child r
 band through a facemask should not have to work out which formation he is in before he
 can find the row.
 
-They run in call sheet order, so everything called on a Saturday is 1–42:
+Each formation has its own run of numbers:
 
 | Numbers | Formation |
 |---|---|
@@ -436,27 +456,21 @@ They run in call sheet order, so everything called on a Saturday is 1–42:
 | **17–32** | Split Formation |
 | **33–38** | Shotgun |
 | **39–42** | Power I |
-| 43–50 | Trips — a teaching formation, not on the call sheet |
-| 51–58 | Wishbone — the same |
-| 59–66 | Single Back — the same, until it has been installed |
+| **43–50** | Trips |
+| **51–58** | Wishbone |
+| **59–66** | Single Back |
 | 67–70 | Retired — the four Z Split tosses. Not reused |
+| **71–76** | Wildcat |
 
 **A number is never reused and never renumbered.** A play that has been learned keeps
 its number, and a new play takes the next free one; gaps where a play was retired stay
 gaps. Renumbering would make every wristband already printed wrong, so the build only
 checks that a number is a whole number and that no two plays share one.
 
-The bands themselves are [`wristbands.html`](wristbands.html): the same 1–42, one
-formation to a pouch — I Formation, Split Formation, then Shotgun with Power I behind it. A
-pouch is 5″ × 3″ and landscape, because it wraps a forearm, and three of them stacked
-is nine inches of a portrait page. So a sheet is one whole wristband: print a copy per
-boy, cut on the dashes, load them top to bottom.
-
-Three pouches instead of one window is what pays for the type. Forty-two plays in one
-window is a column of nine-point rows; fourteen in a panel, two columns of eight, is
-fifteen and a half with room to breathe between them. A row reads `1 · Z Right 36 Handoff`
-— the number, then the call word for word, minus the formation the pouch already names.
-The reader is nine years old, outdoors, and somebody is shouting a number at him.
+The bands themselves are [`wristbands.html`](wristbands.html): exactly the plays on the
+call sheet, in number order so a boy can find the row, three pouches to a band and one
+band to a sheet. Print a copy per boy and cut on the dashes. A row reads
+`1 I Formation - Z Right - 36 Handoff`: the number, then the whole call.
 
 It is generated like everything else, so adding a play adds a row — and because
 numbers never move, the bands already on wrists stay correct.
@@ -519,7 +533,7 @@ man, a back leads through the hole, and the five inside them block GOD.
 
 ### GOD — one rule for the whole line
 
-The five interior linemen have the same job on all fifty-eight plays. Three letters, in
+The five interior linemen have the same job on every run in the book. Three letters, in
 order, every snap:
 
 | | | |
@@ -547,7 +561,7 @@ Two things fall out of it, and both are the point rather than a cost:
 - **Smash and Dive block identically.** They used to differ only on which uncovered
   lineman climbed, and that is a thing the front decides, not the huddle. They are still
   two words because they are two different holes.
-- **A scheme is no longer a set of line rules at all.** It is the two ends, the slot and
+- **A scheme is no longer a set of line rules at all.** It is the two ends, the Z and
   the lead back — the only part of the front a play actually changes.
 
 The ends are not on GOD, and the reason is worth knowing: GOD would hand them the same
@@ -579,7 +593,7 @@ is left in a play file is the part a human actually decided.
 The same change is what makes the difference between fronts legible instead of
 theoretical. The right tackle blocks GOD on every play in the book, and that one word
 prints as three different sentences: against the 5-4-2 there is a tackle head up on him
-and it resolves to *he is yours*; against the 4-4 and the 5-3 there is nobody in his gap
+and it reads "O — drive the RDT back"; against the 4-4 and the 5-3 there is nobody in his gap
 and nobody on him, and it sends him downfield — to the right inside linebacker in one
 and the right outside linebacker in the other. Nobody has to remember that. The card
 says it.

@@ -1,6 +1,5 @@
 {
   "id": "tr-te-out-l",
-  "order": 16,
   "formation": "trips",
   "name": "Trips - Left - X Slant Pass Left",
   "code": "50",
@@ -11,50 +10,29 @@
   "ball_carrier": "X",
   "assignments": {
     "X": {
-      "rule": "Take one step up, then slant out flat toward the left sideline, almost along the line of scrimmage. Look for the ball right away.",
+      "rule": "One step up. Slant flat left. Look for the ball.",
       "type": "pass",
       "path": [
-        [
-          -0.8,
-          0.6
-        ],
-        [
-          -4.6,
-          1.1
-        ]
+        [-0.8, 0.6],
+        [-4.6, 1.1]
       ]
     },
     "QB": {
-      "rule": "Take the snap, take one step and throw to the left tight end as he slants out. If he is covered, tuck it and run.",
+      "rule": "One step. Throw to the X. If covered, run.",
       "type": "pass",
       "path": [
-        [
-          -0.0,
-          -0.6
-        ]
+        [-0.0, -0.6]
       ]
     }
   },
   "coaching_points": [
-    "The fullback, widest, goes vertical and takes the corner with him. The slant stays flat underneath.",
-    "The slot screens. The tailback pass blocks. If the tight end is covered, tuck it and run."
+    "The X slants flat, almost on the line. Any deeper and he meets the linebackers.",
+    "Throw as soon as the X clears the end. If he is covered, run."
   ],
   "alignment": {
-    "X": [
-      -8.0,
-      -0.5
-    ],
-    "Y": [
-      4.2,
-      -0.5
-    ],
-    "TB": [
-      -6.4,
-      -1.5
-    ],
-    "Z": [
-      -9.4,
-      -1.5
-    ]
+    "X": [-8.0, -0.5],
+    "Y": [4.2, -0.5],
+    "TB": [-6.4, -1.5],
+    "Z": [-9.4, -1.5]
   }
 }
