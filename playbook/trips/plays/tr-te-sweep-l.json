@@ -1,61 +1,33 @@
 {
   "id": "tr-te-sweep-l",
-  "order": 4,
   "formation": "trips",
   "name": "Trips - Left - Y Sweep Left",
   "code": "44",
   "call": "Trips Left Y Sweep Left",
-  "type": "run",
+  "type": "run",
   "scheme": "Sweep",
   "direction": "left",
   "ball_carrier": "Y",
   "assignments": {
     "Y": {
-      "rule": "Stay down in your stance — no motion. At the snap run flat behind the quarterback, take the handoff at full speed and get to the left edge. Turn up outside the trips.",
+      "rule": "No motion. Take the handoff. Sweep left.",
       "type": "run",
       "path": [
-        [
-          -2.2,
-          -1.9
-        ],
-        [
-          -5.2,
-          -2.1
-        ],
-        [
-          -10.7,
-          -1.5
-        ],
-        [
-          -11.2,
-          0.7
-        ],
-        [
-          -11.2,
-          4.1
-        ],
-        [
-          -11.2,
-          7.5
-        ]
+        [-2.2, -1.9],
+        [-5.2, -2.1],
+        [-10.7, -1.5],
+        [-11.2, 0.7],
+        [-11.2, 4.1],
+        [-11.2, 7.5]
       ]
     },
     "QB": {
-      "rule": "Open left and hand the ball to the right tight end as he comes across behind you, then fake a run to the right.",
+      "rule": "Hand to the Y as he crosses. Fake right.",
       "type": "fake",
       "path": [
-        [
-          -0.9,
-          -0.8
-        ],
-        [
-          0.8,
-          -1.0
-        ],
-        [
-          3.6,
-          -0.8
-        ]
+        [-0.9, -0.8],
+        [0.8, -1.0],
+        [3.6, -0.8]
       ]
     },
     "FB": {
@@ -67,25 +39,14 @@
     }
   },
   "coaching_points": [
-    "No motion before the snap. The end stays down in his stance.",
-    "He turns up outside the trips. The fullback takes the force man; the slot screens."
+    "No motion. The runner stays in his stance until the snap.",
+    "Handoff at full speed. The QB just puts it in his belly.",
+    "The Y turns up outside the trips."
   ],
   "alignment": {
-    "X": [
-      -8.0,
-      -0.5
-    ],
-    "Y": [
-      4.2,
-      -0.5
-    ],
-    "TB": [
-      -6.4,
-      -1.5
-    ],
-    "Z": [
-      -9.4,
-      -1.5
-    ]
+    "X": [-8.0, -0.5],
+    "Y": [4.2, -0.5],
+    "TB": [-6.4, -1.5],
+    "Z": [-9.4, -1.5]
   }
 }

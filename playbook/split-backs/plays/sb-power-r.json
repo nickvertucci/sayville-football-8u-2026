@@ -1,6 +1,5 @@
 {
   "id": "sb-power-r",
-  "order": 31,
   "formation": "split-backs",
   "name": "Split Formation - Z Right - 36 Handoff",
   "code": "29",
@@ -11,55 +10,30 @@
   "ball_carrier": "TB",
   "assignments": {
     "QB": {
-      "rule": "Open right and hand deep to the tailback as he crosses, then fake the boot. It holds the backside end.",
+      "rule": "Open right. Hand to the TB. Fake right.",
       "type": "fake",
       "path": [
-        [
-          1.2,
-          -0.5
-        ],
-        [
-          3.0,
-          -1.2
-        ],
-        [
-          4.6,
-          -1.6
-        ]
+        [1.2, -0.5],
+        [3.0, -1.2],
+        [4.6, -1.6]
       ]
     },
     "TB": {
-      "rule": "Run flat across behind the quarterback — do not climb at the line. Take the handoff, then turn up at our tackle's outside hip. Never bounce it outside.",
+      "rule": "Cross behind the QB. Take the handoff. Hit between the RT and Y.",
       "type": "run",
       "path": [
-        [
-          1.2,
-          0.0
-        ],
-        [
-          3.6,
-          0.4
-        ],
-        [
-          5.4,
-          2.2
-        ],
-        [
-          5.7,
-          4.8
-        ],
-        [
-          5.8,
-          8.0
-        ]
+        [1.2, 0.0],
+        [3.6, 0.4],
+        [5.4, 2.2],
+        [5.7, 4.8],
+        [5.8, 8.0]
       ]
     }
   },
   "coaching_points": [
-    "The same Power as the I Formation, run from two backs instead of a stack. The tight end takes the end man and the fullback bubbles around the Y.",
-    "The fullback goes around the Y, not up into the line, and his man is the outside linebacker. A lead back who runs straight into the pile has blocked nobody.",
-    "The runner is the back on the far side. He has further to travel, so he has to start on the snap -- no false step, no waiting to see the hole.",
-    "The yards are inside the tight end's block. If the back bounces it wide looking for grass, the play is dead."
+    "Power from two backs. The FB goes around the Y, never into the pile.",
+    "The TB has the longer run, so he leaves on the snap.",
+    "The yards are inside the Y. Do not bounce it wide."
   ],
   "fronts": {
     "4-4": {
@@ -68,10 +42,7 @@
         "man": "ROLB",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ]
+          [2.6, 1.8]
         ]
       }
     },
@@ -81,10 +52,7 @@
         "man": "ROLB",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ]
+          [2.6, 1.8]
         ]
       }
     },
@@ -94,10 +62,7 @@
         "man": "ROLB",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ]
+          [2.6, 1.8]
         ]
       }
     }

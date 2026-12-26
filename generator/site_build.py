@@ -27,8 +27,8 @@ import blocking
 from datetime import date as _date
 from pathlib import Path
 
-from common import (CARD_ORDER, call_prefix, esc, form_label,
-                    ordered_positions, position_name)
+from common import (CARD_ORDER, esc, form_label, grouped,
+                    ordered_positions, position_name, short_name)
 
 SITE_TITLE = "Sayville 8U Tackle Football"
 
@@ -197,12 +197,12 @@ nav.desk { display: none; align-items: center; gap: 2px; height: 100%; }
 .drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 70;
   width: min(360px, 88vw); background: var(--panel); color: var(--ink);
-  border-left: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  border-left: 1px solid var(--line);
   overflow-y: auto; -webkit-overflow-scrolling: touch;
   transform: translateX(100%); transition: transform .22s ease;
 }
 .drawer[hidden] { display: block; }
-.drawer.open { transform: translateX(0); }
+.drawer.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
 @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
 .dtop {
   display: flex; align-items: center; justify-content: space-between;
@@ -333,10 +333,6 @@ h1.page { font-size: clamp(23px, 5vw, 33px); letter-spacing: -.5px; margin: 22px
 .fcard p { margin: 9px 0 0; font-size: 14.5px; color: var(--ink-2); }
 .fcard .fcall {
   display: inline-block; margin-top: 11px; font-size: 12.5px; color: var(--muted);
-}
-.fcard .fcall code {
-  font-weight: 700; color: var(--on-accent); background: var(--accent-solid);
-  border-radius: 4px; padding: 2px 7px; font-family: inherit;
 }
 
 /* Formation and defense cards on the home page carry an image, so the padding
@@ -868,10 +864,6 @@ table.xl.xl-plays td {
   padding: 5px 8px; min-width: 0;
 }
 .band-seg + .band-seg { border-left: 2px solid var(--on-accent); }
-.band-span {
-  position: absolute; right: 6px; bottom: 4px;
-  font-size: 10px; font-weight: 800; opacity: .8;
-}
 /* One column, and the rows share the pouch's height between them, however many
    there are, so eight rows and six rows both reach the foot of the window. */
 .band-body { flex: 1 1 auto; display: flex; flex-direction: column; }
@@ -1325,7 +1317,6 @@ table.xl.pk-plays td {
      the black background would leave nothing at all between the two names. */
   .band-seg + .band-seg { border-left: 1.5pt solid #fff !important;
                           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .band-span { font-size: 9px; opacity: 1; right: 5px; bottom: 3px; }
   .band-sub { font-size: 6.5pt; color: #000; border-bottom-color: #000;
               margin: 1px 0 0; padding: 0 3px; }
   /* Width sets the type here, not height: "Z Right - 18 Fake Sweep" is the
@@ -1529,7 +1520,6 @@ table.xl.pk-plays td {
 
 .plist { display: grid; gap: 12px; grid-template-columns: 1fr; }
 @media (min-width: 620px) { .plist { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-@media (min-width: 900px) { .plist { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 .pcard {
   display: block; text-decoration: none; color: var(--ink); background: var(--panel);
   border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
@@ -1542,7 +1532,7 @@ table.xl.pk-plays td {
 .pcard .thumb { background: #fff; border-bottom: 1px solid var(--line); }
 .pcard .thumb img { display: block; width: 100%; height: auto; }
 .pcard .body { padding: 11px 13px 13px; }
-.pcard h4 { margin: 0 0 7px; font-size: 16px; color: var(--accent-ink); }
+.pcard h4 { margin: 0; font-size: 16px; color: var(--accent-ink); }
 
 .favgrid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0,1fr)); margin-bottom: 6px; }
 @media (min-width: 560px) { .favgrid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
@@ -2574,7 +2564,7 @@ footer.site a { color: var(--accent-ink); }
     background: none !important; color: #000;
     border: 1px solid #000; border-radius: 0;
   }
-  .fcard .fcall code, .rb-toc b, .rb-num, .call, .tag, .ins-blk-tag {
+  .rb-toc b, .rb-num, .call, .tag, .ins-blk-tag {
     background: none; color: #000; padding: 0 4px; border: 1px solid #000;
   }
   .pcard .call { display: none; }
@@ -2647,6 +2637,12 @@ SITE_JS = """
    page too, where several plays are on one document at once. */
 (function () {
   var KEY = 'sayville.front.v2';
+  // The strip of plays opens on the one you are looking at, not on the first.
+  var here = document.querySelector('.playbar .active');
+  if (here) {
+    var bar = here.parentNode;
+    bar.scrollLeft = here.offsetLeft - bar.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2;
+  }
   var groups = [].slice.call(document.querySelectorAll('.play'));
   if (!groups.length) return;
 
@@ -3080,8 +3076,8 @@ def menu_groups(formations: list[dict], active_form: str, active_play: str) -> s
     for form in formations:
         plays = "".join(
             f'<a class="mplay{" here" if p["id"] == active_play else ""}" '
-            f'href="{p_href(p)}"><span>{esc(p["name"])}</span>'
-            f'<em>{esc(p.get("call", ""))}</em></a>'
+            f'href="{p_href(p)}"><span>{esc(short_name(p, form))}</span>'
+            f'<em>#{esc(p.get("code", ""))}</em></a>'
             for p in form["_plays"]
         )
         out.append(
@@ -3236,8 +3232,9 @@ def front_panels(form: dict, play: dict, defenses: dict,
 def play_article(form: dict, play: dict, defenses: dict, heading: str = "h2",
                  actions: str = "", single: str | None = None) -> str:
     """One play: diagram full width, assignments underneath, coaching points last."""
-    tags = [f'<span class="call">{esc(play["call"])}</span>'] if play.get("call") else []
-    for t in (play.get("type", "").upper(), play.get("ball_carrier", "")):
+    # The number, the kind of play and who gets it. Not the call: it is the heading.
+    tags = [f'<span class="call">#{esc(play["code"])}</span>'] if play.get("code") else []
+    for t in (play.get("scheme", ""), f"Ball: {play.get('ball_carrier', '—')}"):
         if t:
             tags.append(f'<span class="tag">{esc(t)}</span>')
 
@@ -3486,8 +3483,7 @@ def write_home(formations: list[dict], defenses: dict) -> str:
             f'alt="{esc(form_label(f))} alignment"></div>'
             f'<div class="body"><div class="ftop"><h3>{esc(form_label(f))}</h3>'
             f'<span class="n">{len(f["_plays"])} plays</span></div>'
-            f"<p>{esc(blurb)}</p>"
-            f'<span class="fcall"><code>{esc(call_prefix(f))}</code></span></div></a>'
+            f"<p>{esc(blurb)}</p></div></a>"
         )
     defcards = "".join(
         f'<a class="fcard imgcard" href="{d_href(f)}">'
@@ -3612,11 +3608,11 @@ def _call_column(play: dict) -> str:
 
 
 # Inside out: the center and the A gap, the B gap, the C gap, outside the end, all
-# the way outside. Same order the book installs them, and the order HOLE_SCHEME walks
-# the gaps. Protect is not in it because the sheet is runs only now (see
+# the way outside, then the sweeps. The same order as PLAY_GROUPS in common.py, so the
+# sheet and the book read down alike. Protect is not in it because the sheet is runs only now (see
 # sheet_plays) -- a scheme that does get through anyway still prints, under its own
 # name at the end of the block, which is how a leak would show itself.
-SCHEME_ORDER = ("Smash", "Dive", "Power", "Sweep", "Toss")
+SCHEME_ORDER = ("Smash", "Dive", "Power", "Toss", "Sweep")
 
 
 def _sheet_name(play: dict, form: dict) -> str:
@@ -3990,18 +3986,6 @@ def _def_blank_line() -> str:
             '<span class="pad" style="grid-row:3"></span></div></div>')
 
 
-# The call sheet is the one page that lays the formations out two across instead of
-# one after another, so its order is a seating chart rather than the teaching order the
-# rest of the book runs on. I Formation keeps the top row, the Wishbone drops to the
-# bottom next to Power I, and Trips comes up into the middle. Everything else -- the
-# nav, the install, the formation pages -- still reads `order` out of formation.json,
-# which is why this list lives here and not there.
-CALL_SHEET_ORDER = (
-    "i-form", "split-backs",
-    "trips", "shotgun",
-    "wishbone", "power-i",
-)
-
 # Formations that stay in the book but come off the call sheet. The Wishbone and
 # Trips are teaching formations here -- each has its own page, its cards, its place
 # in the printed book and in PLAYBOOK.md, and its plays are authored and checked
@@ -4025,20 +4009,6 @@ SHEET_OMIT = frozenset({"wishbone", "trips", "shotgun", "single-back", "power-i"
 # The wristbands no longer have a list of their own: they carry exactly what the
 # call sheet carries, through called_plays(). A second list was a second thing to
 # keep in step, and it did not stay in step.
-
-
-def _call_sheet_order(formations: list[dict]) -> list[dict]:
-    """`formations` seated for the call sheet grid, teaching order for anything new.
-
-    A formation this list has never heard of sorts to the end by its own `order`,
-    so adding a playbook/<dir> puts it on the sheet without editing this file.
-    """
-    rank = {fid: i for i, fid in enumerate(CALL_SHEET_ORDER)}
-    return sorted(
-        formations,
-        key=lambda f: (rank.get(f.get("id"), len(rank)), f.get("order", 99),
-                       f.get("name", "")),
-    )
 
 
 # A pouch is 3.5 inches by 2.75, landscape, because that is the window on the YOUTH
@@ -4090,7 +4060,7 @@ def called_plays(formations: list[dict]) -> list[tuple[dict, list[dict]]]:
     return [(f, sorted((p for p in f["_plays"]
                         if p.get("type") == "run" and p.get("sheet", True)),
                        key=lambda p: int(p.get("code") or 0)))
-            for f in _call_sheet_order(formations)
+            for f in formations
             if f.get("id") not in SHEET_OMIT]
 
 
@@ -4130,21 +4100,15 @@ def _band_pouches(groups: list[tuple[dict, list[dict]]]) -> list[tuple[dict, lis
 
 
 def _band_panel(form: dict | None, plays: list[dict]) -> str:
-    """One pouch: a bar naming the formation and the number range, then one play to a
-    line. The range is printed only when it is a real one -- "1-70" over 1 to 16 and
-    69 to 70 would read as seventy plays."""
+    """One pouch: a bar naming the formation, then one play to a line."""
     if not plays:
         return '<div class="band"></div>'
-    nums = sorted(int(p["code"]) for p in plays)
-    span = (f'<span class="band-span">{nums[0]}\u2013{nums[-1]}</span>'
-            if nums[-1] - nums[0] == len(nums) - 1 else "")
     rows = "".join(
         f'<li><b>{esc(p["code"])}</b><span>{esc(band_call(p, form))}</span></li>'
         for p in plays
     )
     return ('<div class="band">'
-            f'<p class="band-form"><span class="band-seg">{esc(form_label(form))}'
-            f'{span}</span></p>'
+            f'<p class="band-form"><span class="band-seg">{esc(form_label(form))}</span></p>'
             f'<ol class="band-body">{rows}</ol></div>')
 
 
@@ -4206,7 +4170,7 @@ def write_calls(formations: list[dict], defenses: dict, root: Path) -> str:
     # stay in the book (their cards, their pages and the printed playbook are
     # untouched); they are just not what anybody reaches for this sheet to call.
     selection = dict((f["id"], ps) for f, ps in called_plays(formations))
-    sheet_forms = [f for f in _call_sheet_order(formations) if f["id"] in selection]
+    sheet_forms = [f for f in formations if f["id"] in selection]
 
     def sheet_plays(form: dict) -> list[dict]:
         return selection.get(form["id"], [])
@@ -4322,17 +4286,17 @@ def write_calls(formations: list[dict], defenses: dict, root: Path) -> str:
 
 
 def write_formation_page(form: dict, formations: list[dict], defenses: dict) -> str:
-    cards = []
-    for p in form["_plays"]:
-        cards.append(
+    # Two to a row on anything wider than a phone, so a play and its left sit side by side.
+    blocks = []
+    for group, plays in grouped(form["_plays"]):
+        cards = "".join(
             f'<a class="pcard" href="{p_href(p)}">'
             f'<div class="thumb"><img src="{card_src(form, p)}" '
             f'alt="{esc(p["name"])} diagram"></div>'
-            f'<div class="body"><h4>{esc(p["name"])}</h4>'
-            f'<span class="call">{esc(p.get("call", ""))}</span></div></a>'
-        )
-    blocks = ['<p class="section-head">The plays</p>'
-              f'<div class="plist">{"".join(cards)}</div>']
+            f'<div class="body"><h4>{esc(short_name(p, form))}</h4></div></a>'
+            for p in plays)
+        blocks.append(f'<p class="section-head">{group}</p>'
+                      f'<div class="plist">{cards}</div>')
 
     # Neither the alignment prose nor the coaching notes are on this page. A
     # formation page is how a coach gets to a play in two taps, and prose above
@@ -4365,7 +4329,7 @@ def write_play_page(
     # where the play you are looking at sits in the install.
     siblings = "\n    ".join(
         f'<a href="{p_href(p)}"{ACTIVE_ATTR if p["id"] == play["id"] else ""}>'
-        f'{esc(p["name"])}</a>'
+        f'#{esc(p["code"])} {esc(short_name(p, form))}</a>'
         for p in form["_plays"]
     )
     crumbs = (
@@ -4409,13 +4373,13 @@ def write_play_page(
     if nxt:
         attrs += f' data-next="{p_href(nxt)}"'
     return page(
-        f"{play['name']} ({play.get('call', '')}) — {SITE_TITLE}",
+        f"{play['name']} — {SITE_TITLE}",
         body,
         formations,
         defenses=defenses,
         active_form=form["id"],
         active_play=play["id"],
-        description=f"{play['name']} — {play.get('call', '')}"[:160],
+        description=f"#{play.get('code', '')} {play['name']}"[:160],
         # The graphic alone on a letter sheet, turned to fit a diagram that is wider
         # than it is deep, with the margins as thin as a home printer allows.
         page_rule="size: letter landscape; margin: 0.25in;",

@@ -114,7 +114,7 @@
           "time": "5:35–5:45",
           "groups": [
             {
-              "name": "Offensive line / TE",
+              "name": "Offensive line / X / Y",
               "drills": [
                 "Getting into and out of the huddle",
                 "Positional splits",
@@ -186,8 +186,8 @@
       "n": 6,
       "date": "2026-09-15",
       "phase": "season",
-      "focus": "Split Formation: slot sweep and TE sweep",
-      "emphasis": "One long block after the warm-up. Review #17 and #18, then install the sweeps: #23 and #24 (slot sweep) and #25 and #26 (TE sweep). The runner stays down until the snap, comes across, takes the handoff at full speed, and turns up behind the halfbacks.",
+      "focus": "Split Formation: Z Sweep, X Sweep and Y Sweep",
+      "emphasis": "One long block after the warm-up. Review #17 and #18, then install the sweeps: #23 and #24 (Z Sweep), then #25 and #26 (X Sweep Right, Y Sweep Left). The runner stays down until the snap, comes across, takes the handoff at full speed, and turns up behind the FB and TB.",
       "blocks": [
         {
           "tag": "A",
@@ -204,11 +204,11 @@
           "notes": [
             "One group, the rest of practice",
             "#17 and #18 first, then #23 and #24 (Z Sweep both ways), then #25 and #26 (X Sweep Right, Y Sweep Left)",
-            "In and out of the huddle every rep. Z Right or Z Left, then the number and the word -- and on a letter call the way it goes, last"
+            "In and out of the huddle every rep. Z Right or Z Left, then the number and the word — and on a letter call the way it goes, last"
           ]
         }
       ],
-      "huddle": "#23 and #24 are the slot sweep -- he lines up one way and runs the other, which is why the call ends with the way. #25 is X Sweep Right, #26 is Y Sweep Left. Stay down, come across, handoff at full speed.",
+      "huddle": "#23 and #24 are the Z Sweep — he lines up one way and runs the other, which is why the call ends with the way. #25 is X Sweep Right, #26 is Y Sweep Left. Stay down, come across, handoff at full speed.",
       "huddle_time": "6:45–7:00",
       "plays": [
         "sb-sl-sweep-l",
@@ -225,8 +225,8 @@
       "n": 7,
       "date": "2026-09-17",
       "phase": "season",
-      "focus": "Split Formation: 19 Fake Sweep, plus Tuesday's sweeps",
-      "emphasis": "One long block after the warm-up. Review Tuesday — #17, #18, the slot sweep and the TE sweep — then install #21, Z Left 19 Fake Sweep. Fake the handoff to the right halfback, then the quarterback keeps it left behind the left halfback.",
+      "focus": "Split Formation: Fake Toss 19 Sweep, plus Tuesday's sweeps",
+      "emphasis": "One long block after the warm-up. Review Tuesday — #17, #18, the Z Sweep and the X and Y Sweeps — then install #21, Z Left Fake Toss 19 Sweep. Fake to the FB, then the QB keeps it left behind the TB.",
       "blocks": [
         {
           "tag": "A",
@@ -242,12 +242,12 @@
           "time": "5:35–6:45",
           "notes": [
             "One group, the rest of practice",
-            "Tuesday first — #17, #18, #23, #24, #25, #26 — then #21, 19 Fake Sweep",
-            "In and out of the huddle every rep. Z Right or Z Left, then the number and the word -- and on a letter call the way it goes, last"
+            "Tuesday first — #17, #18, #23, #24, #25, #26 — then #21, Fake Toss 19 Sweep",
+            "In and out of the huddle every rep. Z Right or Z Left, then the number and the word — and on a letter call the way it goes, last"
           ]
         }
       ],
-      "huddle": "#21 is 19 Fake Sweep. Fake to the right halfback, keep it left.",
+      "huddle": "#21 is Fake Toss 19 Sweep. Fake to the FB, keep it left.",
       "huddle_time": "6:45–7:00",
       "plays": [
         "sb-fake-sweep-l"
@@ -266,7 +266,7 @@
       "date": "2026-09-22",
       "phase": "season",
       "focus": "Everybody somewhere new: rotate the six skill spots",
-      "emphasis": "No new play tonight. Everything already in the book is fair game -- I Formation and Split Formation -- and what changes every snap is who is standing where. Get the calls right with the first eleven first; the lineup does not start moving until they are.",
+      "emphasis": "No new play tonight. Everything already in the book is fair game — I Formation and Split Formation — and what changes every snap is who is standing where. Get the calls right with the first eleven first; the lineup does not start moving until they are.",
       "water_break": 1,
       "blocks": [
         {
@@ -283,11 +283,11 @@
           "title": "Go back through the base playbook, and rotate through it",
           "time": "5:35–6:19",
           "notes": [
-            "First time through with the first eleven, no rotating -- the calls have to be right before the lineup starts moving",
+            "First time through with the first eleven, no rotating — the calls have to be right before the lineup starts moving",
             "Coach calls off the installed book, I Formation and Split Formation, mixing it up as we go",
             "In and out of the huddle every rep"
           ],
-          "note": "Two carousels turning at once. The ends walk down the list -- whoever was at Y goes to X and the next boy comes in at Y. The backs turn the other way, and the slot is the door the other five walk through. One row a snap, read left to right; the small number is where he sits on the depth chart at that spot, so a 1 is his own spot and anything higher is a boy getting a look at somebody else's. The card says who, not what -- the call comes from the coach on the snap. Run the six, go back to the top, run them again -- twelve snaps, and every boy gets at least two at the spot that is really his.",
+          "note": "Two carousels turning at once. The ends walk down the list — whoever was at Y goes to X and the next boy comes in at Y. The backs turn the other way, and the Z is the door the other five walk through. One row a snap, read left to right; the small number is where he sits on the depth chart at that spot, so a 1 is his own spot and anything higher is a boy getting a look at somebody else's. The card says who, not what — the call comes from the coach on the snap. Run the six, go back to the top, run them again — twelve snaps, and every boy gets at least two at the spot that is really his.",
           "spots": [
             "X",
             "Y",
@@ -365,7 +365,7 @@
           "title": "Defense",
           "time": "6:20–6:50",
           "water_break": 0,
-          "note": "Line up in the 4-4, our everyday front, and count it out loud: four down, four backers, two corners and the free safety. Same rule as the offense had in August -- everybody knows his spot before anybody chases the ball."
+          "note": "Line up in the 4-4, our everyday front, and count it out loud: four down, four backers, two corners and the free safety. Same rule as the offense had in August — everybody knows his spot before anybody chases the ball."
         },
         {
           "tag": "D",
@@ -376,7 +376,7 @@
           "note": "First unit vs. second unit sprint relay race."
         }
       ],
-      "huddle": "Nobody owns a spot. Everybody played somewhere new tonight, and the boy beside you can do your job -- that is what makes a Saturday survivable when somebody is out. Name the spot you liked best on the way to the car.",
+      "huddle": "Nobody owns a spot. Everybody played somewhere new tonight, and the boy beside you can do your job — that is what makes a Saturday survivable when somebody is out. Name the spot you liked best on the way to the car.",
       "huddle_time": "6:55–7:00",
       "review_formations": [
         "i-form",
@@ -416,7 +416,7 @@
           "kind": "note",
           "title": "Defensive install and sub rotation practice",
           "time": "6:05–6:34",
-          "note": "Line up in the 4-4, our everyday front, and count it out loud: four down, four backers, two corners and the free safety. Then turn the subs through the two rotated spots: RDG (Jaxon, Gavin, Brooks, Mason) and FS (Liam, Thomas, Joseph, Kilian) -- a new boy in every few reps, and he lines up without being told.",
+          "note": "Line up in the 4-4, our everyday front, and count it out loud: four down, four backers, two corners and the free safety. Then turn the subs through the two rotated spots: RDG (Jaxon, Gavin, Brooks, Mason) and FS (Liam, Thomas, Joseph, Kilian) — a new boy in every few reps, and he lines up without being told.",
           "water_break": 1
         },
         {

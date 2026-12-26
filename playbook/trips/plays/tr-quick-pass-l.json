@@ -1,6 +1,5 @@
 {
   "id": "tr-quick-pass-l",
-  "order": 12,
   "formation": "trips",
   "name": "Trips - Left - 39 Quick Pass",
   "code": "46",
@@ -11,35 +10,20 @@
   "ball_carrier": "TB",
   "assignments": {
     "QB": {
-      "rule": "Take the snap and throw it to the tailback right now, out in the flat. One step, no drop. If he is covered, throw it at his feet.",
+      "rule": "One step. Throw to the TB. If covered, throw at his feet.",
       "type": "pass",
       "path": [
-        [
-          0.0,
-          -0.6
-        ]
+        [0.0, -0.6]
       ]
     },
     "TB": {
-      "rule": "Slide out behind the bunch, catch it standing still, then get north off your two blockers. Do not run backwards to get around.",
+      "rule": "Slide behind the trips. Catch it. Get upfield.",
       "type": "pass",
       "path": [
-        [
-          -1.0,
-          -0.5
-        ],
-        [
-          -2.6,
-          0.2
-        ],
-        [
-          -3.6,
-          2.0
-        ],
-        [
-          -3.8,
-          5.0
-        ]
+        [-1.0, -0.5],
+        [-2.6, 0.2],
+        [-3.6, 2.0],
+        [-3.8, 5.0]
       ]
     },
     "FB": {
@@ -48,26 +32,14 @@
     }
   },
   "coaching_points": [
-    "This is a screen, not a route. The tailback does not run a pattern -- he slides out behind the bunch and catches it where he stands.",
-    "The two men up front are the play: the slot screens the corner, the fullback takes the force man. The tailback runs off them.",
-    "The ball comes out on the first step. If the quarterback holds it, there is nothing here -- throw it at his feet and take the next down."
+    "A screen, not a route. The TB catches it where he stands.",
+    "The Z and the FB block in front. The TB runs off them.",
+    "The ball is out on the first step."
   ],
   "alignment": {
-    "X": [
-      -8.0,
-      -0.5
-    ],
-    "Y": [
-      4.2,
-      -0.5
-    ],
-    "TB": [
-      -6.4,
-      -1.5
-    ],
-    "Z": [
-      -9.4,
-      -1.5
-    ]
+    "X": [-8.0, -0.5],
+    "Y": [4.2, -0.5],
+    "TB": [-6.4, -1.5],
+    "Z": [-9.4, -1.5]
   }
 }

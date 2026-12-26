@@ -3,54 +3,21 @@
   "order": 5,
   "name": "Trips",
   "family": "Trips",
-  "summary": "Two on the line and two off it, all to one side. The Y stretches out wide but stays down on the line; the tailback and the Z stand off it either side of him. The X is a tight end on the other end, and the fullback is behind the quarterback.",
-  "personnel": "11 players, 2 tight ends, quarterback, fullback, tailback, slot — the fullback behind the quarterback, the rest of the strength out wide",
-  "notes": "Seven on the line every snap: the five up front, the X tight on the left end, and the Y stretched out on the right end — wide, but down in his stance. The tailback and the Z are the two off the line beside him, the tailback inside and the Z outside. The fullback is the only man in the backfield, behind the quarterback, and he is the lead blocker on everything that goes around the end. The call names the side — Trips Right or Trips Left — and the whole strong side moves with it, the stretched end included.",
+  "summary": "Three men wide to one side. Outside runs and passes only.",
+  "personnel": "2 ends, Z, QB, FB, TB",
+  "notes": "Trips Right: X tight, Y split wide but on the line, TB just inside him and Z just outside him, both a yard off the line. FB behind the QB. Trips Left is the mirror, with X wide and Y tight.",
   "alignment": {
-    "X": [
-      -4.2,
-      -0.5
-    ],
-    "LT": [
-      -2.8,
-      -0.5
-    ],
-    "LG": [
-      -1.4,
-      -0.5
-    ],
-    "C": [
-      0.0,
-      -0.5
-    ],
-    "RG": [
-      1.4,
-      -0.5
-    ],
-    "RT": [
-      2.8,
-      -0.5
-    ],
-    "Y": [
-      8.0,
-      -0.5
-    ],
-    "TB": [
-      6.4,
-      -1.5
-    ],
-    "Z": [
-      9.4,
-      -1.5
-    ],
-    "QB": [
-      0.0,
-      -1.5
-    ],
-    "FB": [
-      0.0,
-      -3.3
-    ]
+    "X": [-4.2, -0.5],
+    "LT": [-2.8, -0.5],
+    "LG": [-1.4, -0.5],
+    "C": [0.0, -0.5],
+    "RG": [1.4, -0.5],
+    "RT": [2.8, -0.5],
+    "Y": [8.0, -0.5],
+    "TB": [6.4, -1.5],
+    "Z": [9.4, -1.5],
+    "QB": [0.0, -1.5],
+    "FB": [0.0, -3.3]
   },
   "eligible": [
     "X",
@@ -66,10 +33,8 @@
     "3": "TB"
   },
   "coaching_notes": [
-    "Count seven on the line every snap. The Y is stretched a long way out but he is ON the line and down in his stance — standing him up is an illegal-formation flag, and it is the easiest one to give away in this look.",
-    "The tailback and the Z are OFF the line, a yard back, one either side of the Y: tailback inside, Z outside. Either of them creeping up is the same flag from the other direction.",
-    "The fullback is behind the quarterback and he is the only back there. On a sweep he bubbles out around the end and blocks the first man outside — he does not run up into the line.",
-    "Trips Right puts the stretch on the right and the X tight on the left; Trips Left is the mirror, and it is the X who stretches out. Whichever end is tight is the one who comes across on the end-around.",
-    "Trips does not run inside — no Power, no Smash, no Dive. Three men to a side is an edge look, and everything off it goes outside or into the air."
+    "Count seven on the line every snap. The wide end is ON the line, in his stance.",
+    "The TB and Z are OFF the line, one on each side of the wide end.",
+    "No inside runs from here."
   ]
 }

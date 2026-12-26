@@ -46,8 +46,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import blocking  # noqa: E402
 import site_build  # noqa: E402
-from common import (CARD_ORDER, esc, form_label,  # noqa: E402
-                    ordered_positions, slug)
+from common import (CARD_ORDER, book_order, esc, form_label,  # noqa: E402
+                    grouped, ordered_positions, play_pair, slug)
 
 ROOT = Path(__file__).resolve().parent.parent
 PLAYBOOK_DIR = ROOT / "playbook"
@@ -63,10 +63,6 @@ FIELD_W = (X_MAX - X_MIN) * SCALE
 FIELD_H = (Y_MAX - Y_MIN) * SCALE
 
 TITLE_H = 58
-# Width of one character of the band's bold title, per point of font size, measured off
-# a rendered card. Only ever used to decide whether the title still fits beside the call.
-NAME_CHAR_W = 0.47
-BAND_GAP = 14
 PAD = 18
 LINE_H = 17
 
@@ -220,8 +216,7 @@ def resolve_plays(plays_dir: Path, form: dict) -> list[dict]:
         p["_written"] = {k: dict(v) for k, v in (p.get("assignments") or {}).items()}
         p["assignments"] = blocking.fill_assignments(p, form, play_side(p))
         _PLAYS_BY_ID[p["id"]] = p
-    plays.sort(key=lambda p: (p.get("order", 99), p.get("name", ""), p.get("id", "")))
-    return plays
+    return book_order(plays)
 
 
 # --------------------------------------------------------- the calling language --
@@ -1005,17 +1000,23 @@ def validate(formations: list[dict], defenses: dict) -> list[str]:
                 f"formations {', '.join(sorted(ids))} all claim order {order} — teaching "
                 "order must be unambiguous"
             )
+    # Every play has a left and a right, and its id says which it is. Book order pairs
+    # them up by that, so a play without its other half would file itself wrong.
     for form in formations:
-        seen_play_order: dict[int, list[str]] = {}
+        halves: dict[str, set[str]] = {}
         for play in form["_plays"]:
-            seen_play_order.setdefault(play.get("order", 99), []).append(
-                play.get("id", "?"))
-        for order, ids in sorted(seen_play_order.items()):
-            if len(ids) > 1:
-                errors.append(
-                    f"formation {form.get('id')}: plays {', '.join(sorted(ids))} all claim "
-                    f"order {order} — teaching order must be unambiguous"
-                )
+            pid, way = play.get("id", "?"), play.get("direction")
+            halves.setdefault(play_pair(play), set()).add(way)
+            if way not in ("left", "right") or not pid.endswith(f"-{way[0]}"):
+                errors.append(f"{pid}: an id ends in -r or -l and matches `direction` "
+                              f"(this one is '{way}')")
+            if "order" in play:
+                errors.append(f"{pid}: has an `order` -- a play's place in the book is "
+                              "worked out from its call, so delete it")
+        for pair, ways in sorted(halves.items()):
+            if ways != {"left", "right"}:
+                errors.append(f"formation {form.get('id')}: {pair} needs both a right "
+                              "and a left")
 
     for form in formations:
         for field in ("id", "name", "alignment"):
@@ -1251,6 +1252,17 @@ def arrow_head(p_prev, p_end, color, size=0.42):
     return f'<polygon points="{poly}" fill="{color}"/>'
 
 
+def arrow_shaft(pts, size=0.42):
+    """The same points, stopping inside the arrowhead.
+
+    Run all the way to the tip, the line's round end pokes out in front of the point.
+    """
+    (x0, y0), (x1, y1) = pts[-2], pts[-1]
+    leg = math.hypot(x1 - x0, y1 - y0)
+    k = max(0.0, leg - 0.7 * size) / leg if leg else 0.0
+    return pts[:-1] + [[x0 + (x1 - x0) * k, y0 + (y1 - y0) * k]]
+
+
 def block_cap(p_prev, p_end, color, width=2.6, size=0.34):
     """The perpendicular bar that marks a block in standard playbook notation."""
     x0, y0 = fx(p_prev[0]), fy(p_prev[1])
@@ -1264,44 +1276,18 @@ def block_cap(p_prev, p_end, color, width=2.6, size=0.34):
     )
 
 
-def title_band(x0: float, width: float, name: str, meta: str, call: str) -> str:
-    """Header strip: the play's name on the left, the huddle call in a badge on the right.
+def title_band(name: str, meta: str) -> str:
+    """Header strip: the play's name, and what it is under it.
 
-    Both go on every card on purpose — the name is what a coach says while teaching it,
-    the call is what he yells on Saturday, and the card is where the two get connected.
+    The name once. The call used to sit beside it in a badge, and since the two became
+    the same words the badge was a second copy of the title shrinking the first.
     """
-    # Nothing measures text in an SVG we write by hand, so both halves of the band
-    # estimate their width from the character count — the badge always has, and the name
-    # has to as well. Without it the longest name and the longest call meet in the middle
-    # with no gap between them, which is a layout bug you only find by rendering the one
-    # card that has both. The name gives way rather than the call: the call is what gets
-    # yelled on Saturday, and it is the half that must stay legible across a field.
-    bw = 9.2 * len(call) + 22 if call else 0.0
-    name_fs = 19.0
-    if call and name:
-        room = width - 2 * PAD - bw - BAND_GAP
-        if NAME_CHAR_W * name_fs * len(name) > room:
-            name_fs = max(13.0, room / (NAME_CHAR_W * len(name)))
-
-    out = [
-        f'<rect x="{x0:.0f}" y="0" width="{width:.0f}" height="{TITLE_H}" '
-        f'fill="{COLORS["band"]}"/>',
-        f'<text x="{x0 + PAD:.0f}" y="26" font-size="{name_fs:.1f}" font-weight="700" '
+    return "\n".join([
+        f'<rect width="100%" height="{TITLE_H}" fill="{COLORS["band"]}"/>',
+        f'<text x="{PAD}" y="28" font-size="21" font-weight="700" '
         f'fill="#ffffff">{esc(name)}</text>',
-        f'<text x="{x0 + PAD:.0f}" y="45" font-size="11.5" '
-        f'fill="#a9b4c7">{esc(meta)}</text>',
-    ]
-    if call:
-        bx = x0 + width - PAD - bw
-        out.append(
-            f'<rect x="{bx:.1f}" y="13" width="{bw:.1f}" height="31" rx="6" '
-            f'fill="#ffffff" fill-opacity="0.12" stroke="#8593ad" stroke-width="1"/>'
-        )
-        out.append(
-            f'<text x="{bx + bw / 2:.1f}" y="34" text-anchor="middle" font-size="14.5" '
-            f'font-weight="700" fill="#ffffff" letter-spacing="0.5">{esc(call)}</text>'
-        )
-    return "\n".join(out)
+        f'<text x="{PAD}" y="47" font-size="12" fill="#a9b4c7">{esc(meta)}</text>',
+    ])
 
 
 def draw_field() -> str:
@@ -1356,7 +1342,7 @@ def defense_labels(defense: dict) -> str:
 
 def defense_label(label: str, cx: float, cy: float, r: float) -> str:
     return (f'<text x="{cx:.1f}" y="{cy - r - 3:.1f}" text-anchor="middle" '
-            f'font-size="12.5" fill="{COLORS["defense"]}" font-weight="600" '
+            f'font-size="13" fill="{COLORS["muted"]}" font-weight="700" '
             f'stroke="#fff" stroke-width="3" paint-order="stroke">'
             f'{esc(label.strip())}</text>')
 
@@ -1378,14 +1364,16 @@ def draw_paths(assignments: dict, alignment: dict, carrier: str | None) -> str:
         width = 4.6 if is_carrier else 2.4
         # A bubble block and a ball carrier's run both draw as one rounded curve: a
         # runner bends round a corner, he does not stop and turn ninety degrees.
-        out.append(polyline(pts, color, width=width, dashed=dashed,
-                            dotted=kind == "rollout",
-                            smooth=spec.get("curve", False) or kind == "run"))
+        # So does a fake, a route and a rollout. Only a straight-line block has corners.
+        smooth = spec.get("curve", False) or kind != "block"
         if kind == "block":
+            out.append(polyline(pts, color, width=width, smooth=smooth))
             out.append(block_cap(pts[-2], pts[-1], color, width=width))
         else:
-            out.append(arrow_head(pts[-2], pts[-1], color,
-                                  size=0.56 if is_carrier else 0.42))
+            size = 0.56 if is_carrier else 0.42
+            out.append(polyline(arrow_shaft(pts, size), color, width=width, dashed=dashed,
+                                dotted=kind == "rollout", smooth=smooth))
+            out.append(arrow_head(pts[-2], pts[-1], color, size=size))
     return "\n".join(out)
 
 
@@ -1471,19 +1459,19 @@ def draw_code(play: dict, half: float, top: float) -> str:
 
 
 def draw_name(play: dict, half: float, top: float) -> str:
-    """The play's name, small in the top-left corner, across from its code.
+    """The play's name in the top-left corner, across from its number.
 
-    A printed diagram gets separated from its page, so it carries its own name — but
-    only as a label. The code is what a coach reads at a glance; the name stays out of
-    its way at a quarter of a heading's size, small enough that even the longest name
-    fits in the corner.
+    A printed diagram gets separated from its page, so it carries its own name, at a
+    size that can be read off the paper and off a phone. The longest name in the book
+    still clears the number's plate.
     """
     name = play.get("name", "")
     if not name:
         return ""
     return (
-        f'<text x="{fx(-half) + 12:.1f}" y="{fy(top) + 18:.1f}" font-size="4.3" '
-        f'font-weight="700" fill="{COLORS["ink"]}">{esc(name)}</text>'
+        f'<text x="{fx(-half) + 12:.1f}" y="{fy(top) + 28:.1f}" font-size="18" '
+        f'font-weight="700" fill="{COLORS["ink"]}" stroke="#fff" stroke-width="4" '
+        f'paint-order="stroke">{esc(name)}</text>'
     )
 
 
@@ -1526,7 +1514,7 @@ def render_card(play: dict, defense: dict, frame: tuple[float, float, float]) ->
         f'viewBox="0 0 {card_w:.0f} {total_h:.0f}" '
         f'font-family="Segoe UI, Helvetica, Arial, sans-serif">',
         f'<rect width="100%" height="100%" fill="{COLORS["card"]}"/>',
-        title_band(0, card_w, play["name"], meta, play.get("call", "")),
+        title_band(play["name"], meta),
         # Clip so the shared frame crops the field the same way it does on the website.
         f'<clipPath id="fieldclip"><rect x="0" y="{TITLE_H}" width="{card_w:.0f}" '
         f'height="{field_h:.0f}"/></clipPath>',
@@ -1633,7 +1621,7 @@ def draw_defense_paths(front: dict) -> str:
         pts = [[ax, ay]] + [[ax + p[0], ay + p[1]] for p in path]
         dashed = spec.get("type") != "attack"
         color = COLORS["carrier"] if spec.get("type") == "attack" else COLORS["offense"]
-        out.append(polyline(pts, color, width=2.4, dashed=dashed))
+        out.append(polyline(arrow_shaft(pts), color, width=2.4, dashed=dashed))
         out.append(arrow_head(pts[-2], pts[-1], color))
     return "\n".join(out)
 
@@ -1754,8 +1742,7 @@ def render_diagram(play: dict, defense: dict, frame: tuple[float, float, float])
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{vb_w:.0f}" height="{vb_h:.0f}" '
         f'viewBox="{vb_x:.0f} {vb_y:.0f} {vb_w:.0f} {vb_h:.0f}" '
         f'font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">',
-        f'<title>{esc(play["name"])} — {esc(play.get("call", ""))} vs '
-        f'{esc(defense["name"])}</title>',
+        f'<title>{esc(play["name"])} vs {esc(defense["name"])}</title>',
         draw_field(),
     ]
     svg.append(draw_defense(defense, labels=False))
@@ -1776,11 +1763,9 @@ def render_diagram(play: dict, defense: dict, frame: tuple[float, float, float])
 
 def play_section(play: dict, card_rel: str, defenses: dict) -> list[str]:
     title = play["name"]
-    out = ["---", "", f"## {title}", ""]
-    if play.get("call"):
-        out += [f"**Call it:** `{play['call']}`", ""]
-    if play.get("scheme"):
-        out += [f"**Scheme:** {play['scheme']}", ""]
+    out = [f"### {title}", "",
+           f"**#{play.get('code', '—')}** · {play.get('scheme', '—')} · "
+           f"ball to the {play.get('ball_carrier', '—')}", ""]
     out += [f"![{title}]({card_rel})", ""]
     out += ["| Position | Assignment |", "|---|---|"]
     assignments = resolved_assignments(play, defenses[blocking.DEFAULT_FRONT])
@@ -1794,6 +1779,11 @@ def play_section(play: dict, card_rel: str, defenses: dict) -> list[str]:
         out += [f"- {c}" for c in play["coaching_points"]]
         out.append("")
     return out
+
+
+def index_row(play: dict) -> str:
+    return (f"| {play.get('code', '—')} | [{play['name']}](#{slug(play['name'])}) "
+            f"| {play.get('scheme', '—')} | {play.get('ball_carrier', '—')} |")
 
 
 def write_formation_readme(form: dict, defenses: dict) -> str:
@@ -1817,19 +1807,13 @@ def write_formation_readme(form: dict, defenses: dict) -> str:
         out += ["**Formation coaching notes**", ""]
         out += [f"- {c}" for c in form["coaching_notes"]]
         out.append("")
-    out += ["## Plays", "",
-            "| Play | Call | Scheme | Type | Ball |", "|---|---|---|---|---|"]
-    for p in form["_plays"]:
-        title = p["name"]
-        out.append(
-            f"| [{title}](#{slug(title)}) | `{p.get('call', '')}` "
-            f"| {p.get('scheme', '—')} | {p.get('type', '')} "
-            f"| {p.get('ball_carrier', '—')} |"
-        )
-    out.append("")
-    for p in form["_plays"]:
-        out += play_section(p, f"cards/{p['id']}-{blocking.DEFAULT_FRONT}.svg",
-                            defenses)
+    out += ["## Plays", "", "| # | Play | Scheme | Ball |", "|---|---|---|---|"]
+    out += [index_row(p) for p in form["_plays"]] + [""]
+    for group, plays in grouped(form["_plays"]):
+        out += [f"## {group}", ""]
+        for p in plays:
+            out += play_section(p, f"cards/{p['id']}-{blocking.DEFAULT_FRONT}.svg",
+                                defenses)
     return "\n".join(out) + "\n"
 
 
@@ -1841,28 +1825,20 @@ def write_playbook(formations: list[dict], defenses: dict) -> str:
         "",
         "Terminology and authoring rules: [playbook/CLAUDE.md](playbook/CLAUDE.md)",
         "",
-        "| # | Play | Call | Scheme | Type | Formation | Ball |",
-        "|---|---|---|---|---|---|---|",
     ]
-    n = 0
     for form in formations:
-        for p in form["_plays"]:
-            n += 1
-            title = p["name"]
-            out.append(
-                f"| {n} | [{title}](#{slug(title)}) | `{p.get('call', '')}` "
-                f"| {p.get('scheme', '—')} | {p.get('type', '')} | {form['name']} "
-                f"| {p.get('ball_carrier', '—')} |"
-            )
-    out.append("")
+        out += [f"**{form_label(form)}** — {form.get('summary', '')}", "",
+                "| # | Play | Scheme | Ball |", "|---|---|---|---|"]
+        out += [index_row(p) for p in form["_plays"]] + [""]
     for form in formations:
-        label = form_label(form)
-        out += [f"# {label}", ""]
-        for p in form["_plays"]:
-            out += play_section(
-                p,
-                f"playbook/{form['id']}/cards/{p['id']}-{blocking.DEFAULT_FRONT}.svg",
-                defenses)
+        out += [f"# {form_label(form)}", ""]
+        for group, plays in grouped(form["_plays"]):
+            out += [f"## {group}", ""]
+            for p in plays:
+                out += play_section(
+                    p,
+                    f"playbook/{form['id']}/cards/{p['id']}-{blocking.DEFAULT_FRONT}.svg",
+                    defenses)
     return "\n".join(out) + "\n"
 
 

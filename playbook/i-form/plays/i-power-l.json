@@ -1,6 +1,5 @@
 {
   "id": "i-power-l",
-  "order": 10,
   "formation": "i-form",
   "name": "I Formation - Z Left - 37 Handoff",
   "code": "2",
@@ -10,50 +9,26 @@
   "direction": "left",
   "ball_carrier": "TB",
   "alignment": {
-    "Z": [
-      -5.6,
-      -1.5
-    ]
+    "Z": [-5.6, -1.5]
   },
   "assignments": {
     "QB": {
-      "rule": "Open left, hand deep to the tailback, then fake the boot. It holds the backside end.",
+      "rule": "Open left. Hand to the TB. Fake left.",
       "type": "fake",
       "path": [
-        [
-          -1.2,
-          -0.5
-        ],
-        [
-          -3.0,
-          -1.2
-        ],
-        [
-          -4.6,
-          -1.6
-        ]
+        [-1.2, -0.5],
+        [-3.0, -1.2],
+        [-4.6, -1.6]
       ]
     },
     "TB": {
-      "rule": "Take the handoff downhill at our tackle's outside hip, following the fullback. Never bounce it outside.",
+      "rule": "Take the handoff. Follow the FB between the LT and X.",
       "type": "run",
       "path": [
-        [
-          -1.2,
-          1.5
-        ],
-        [
-          -2.6,
-          3.6
-        ],
-        [
-          -3.4,
-          5.6
-        ],
-        [
-          -3.6,
-          8.0
-        ]
+        [-1.2, 1.5],
+        [-2.6, 3.6],
+        [-3.4, 5.6],
+        [-3.6, 8.0]
       ]
     }
   },
@@ -68,18 +43,14 @@
         "man": "LOLB",
         "how": "Lead through the hole",
         "via": [
-          [
-            -3.5,
-            3.9
-          ]
+          [-3.5, 3.9]
         ]
       }
     }
   },
   "coaching_points": [
-    "This is the most physical run in the book. If it works you can run it fifteen times, and at this age you often can.",
-    "Drill the Y on the end man on his own. Against the 4-4 and the 6-3 the end is outside him and it is a kick-out — attack the outside hip, because square shoulders let the end slide underneath for a loss. Against the 5-3 the end is in the gap inside him and it is a down block — head across his face.",
-    "The fullback's man is whoever shows in the hole, not a man he picks before the snap. Tell him that every time.",
-    "The tailback's most common mistake is bouncing it wide looking for green grass. The yards are inside the Z's block. Make him run it tight in practice until it is automatic."
+    "Our base run. If it works, keep calling it.",
+    "Drill the X on the end by himself. End outside him: kick out. End inside him: block down.",
+    "The yards are inside the X. Do not bounce it wide."
   ]
 }

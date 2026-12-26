@@ -95,13 +95,13 @@ is the conflict `--check` exists to catch.
 
 **A play** needs `id` (must equal the filename, and be unique across every formation),
 `name`, `scheme` (Smash, Dive, Power, Toss, Sweep or Protect), and
-`assignments` for the ball carrier, fakes and routes. The line, the slot and the
+`assignments` for the ball carrier, fakes and routes. The line, the Z and the
 lead come from the scheme — do not restate them. `--check` fails the build if a
 position still has no job after the fill, or if a written block disagrees with
 the scheme.
 
 Optional: `call`, `type`, `defense` (must match a file in `defense/`),
-`order`, `direction`, `coaching_points`, `alignment`, `code`.
+`direction`, `coaching_points`, `alignment`, `code`.
 
 `code` is the play's **number**, printed big in the top-right corner of its diagram and
 written on the boys' wristbands: `"code": "7"`. One plain number per play across the
@@ -115,11 +115,12 @@ using, not the next number in its formation. Gaps are fine; a renumber is not, b
 every wristband already printed would be wrong. The one-time assignment ran in call
 sheet order, which is why I Formation is 1–16, Split Formation 17–32, Shotgun 33–38, Power I
 39–42, and the two teaching formations sit at the end: Trips 43–50, Wishbone 51–58.
-Single Back took 59–66 after that; 67–70 were the Z Split tosses and are retired.
+Single Back took 59–66 after that; 67–70 were the Z Split tosses and are retired;
+Wildcat is 71–76.
 A retired number goes in `RETIRED_CODES` in `render.py` when its play is deleted, and
 the build refuses it — otherwise "the next free number" hands it straight back out.
 
-There is no introductory paragraph: a play is its name, call, diagram, assignments and
+There is no introductory paragraph: a play is its name, diagram, assignments and
 coaching points.
 
 ### `alignment` — moving somebody for one play
@@ -136,7 +137,7 @@ the right, where he lines up on every other snap. Everything else — the line r
 unchanged, and the player's `path` is still relative to wherever he ends up, so the
 assignment does not have to know which look it is in.
 
-**Say it in the call.** `I Formation Z Left 37 Handoff` tells the huddle which side the slot is
+**Say it in the call.** `I Formation Z Left 37 Handoff` tells the huddle which side the Z is
 on, the same way `I Formation Z Right 36 Handoff` does. A play that moves
 somebody silently is a play nobody can call.
 
@@ -147,8 +148,12 @@ silence and the play would render at the unmoved spot looking perfectly fine.
 Do not reach for this to build a different formation. If most of the eleven move, or the
 line changes, that is a new `formation.json`.
 
-`order` is the position in the formation's teaching sequence — it decides the order
-plays appear on the site and in `PLAYBOOK.md`, nothing more.
+**Plays are not ordered by hand.** `book_order()` in `common.py` works the order out from
+the call: Handoffs, Tosses, Sweeps, Passes; inside each, from the center out; right, then
+its left. The build rejects an `order` on a play.
+
+**Every play is one of a pair.** The id ends `-r` or `-l`, matches `direction`, and the
+other half has to exist. The build checks all three.
 
 **[`install.json`](../install.json) is the practice-by-practice schedule** behind the
 Install page. It is built out a practice at a time, so a play does not have to be on it
@@ -181,14 +186,14 @@ from:
 call against, and it is what the calling-language table on the home page is built from,
 so there is one copy of the numbering rather than three that can disagree.
 
-It holds backs and only backs. X, Y and Z carry it too — the end-around, the slot
+It holds backs and only backs. X, Y and Z carry it too — the end-around, the Z
 coming across, the slant — and they are called by their letter instead, so nothing in
 the book gives one man two names. A formation with a fourth back puts him at 4
 (Wishbone's right halfback); a formation without one stops at 3.
 
 ### `name` and `call` are the numbering
 
-Both are printed at the top of every card. `name` is
+`name` is printed at the top of every card. It is
 `{formation} - Z {Left|Right} - {digits} {word}`
 (*I Formation - Z Right - 36 Handoff*); `call` is the same language yelled in
 the huddle (`I Formation Z Right 36 Handoff` — formation, which side the Z is on,
@@ -293,29 +298,29 @@ held by `test_formations.py`): exactly seven on the line, the man on each end of
 `eligible`, the five inside him not -- for the formation and for every play that moves
 somebody in it.
 
-Formations carry an `order` field too, which is teaching order, not the alphabet.
-Both control the sequence on the site and in `PLAYBOOK.md`.
+Formations carry an `order` field, which matches the play numbers: I Formation (1–16)
+first, Wildcat (71–76) last. It sets the sequence everywhere.
 
 ### Name the scheme. Write the paths that are the play.
 
 A play does not list eleven blocking verbs. It names the family, and the generator
-fills the line, the slot and the lead from `SCHEMES` in `generator/blocking.py`:
+fills the line, the Z and the lead from `SCHEMES` in `generator/blocking.py`:
 
 ```json
 {
   "scheme": "Power",
   "ball_carrier": "TB",
   "assignments": {
-    "QB": { "rule": "Open right, hand deep to the tailback, then fake the boot.",
+    "QB": { "rule": "Open right. Hand to the TB. Fake the boot.",
             "type": "fake", "path": [[1.2, -0.5], [4.6, -1.6]] },
-    "TB": { "rule": "Take the handoff downhill at our tackle's outside hip.",
+    "TB": { "rule": "Take the handoff. Run outside the RT.",
             "type": "run", "path": [[1.2, 1.5], [3.4, 5.6]] }
   }
 }
 ```
 
 Roles, not position keys, so I Formation, Split Formation and the next formation all
-get the same Power: playside end takes the end man, slot screens the corner, and the
+get the same Power: playside end takes the end man, the Z screens the corner, and the
 playside back leads. A stacked I always leads with the fullback, whichever way the play
 goes. A **split** backfield leads with whichever back is on the playside — the FB going
 right, the TB going left.
@@ -334,13 +339,13 @@ and `backside_t` are all `{"block": "god"}` in every template, and `test_schemes
 fails a scheme that says anything else. What is left below is the only part of the front
 a play actually changes.
 
-| Scheme | Playside end | Slot | Lead | Where |
+| Scheme | Playside end | Z | Lead | Where |
 |---|---|---|---|---|
 | **Smash** | base inside | screen | through the hole | the center and the A gap (0, 2/3) |
 | **Dive** | base inside | screen | through the hole | B-gap (4/5) |
 | **Power** | kick | screen | through the hole | C-gap (6/7) |
 | **Toss** | base inside | screen | force man | outside the tight end (8/9) |
-| **Sweep** | base inside | screen | force man | 8/9, QB or slot or a tight end |
+| **Sweep** | base inside | screen | force man | 8/9, QB, X, Y or Z |
 
 Smash and Dive are now identical templates. They used to differ on which uncovered
 lineman climbed; GOD reads that off the front instead of being told, and they stay two
@@ -371,7 +376,7 @@ sentence**:
 "RT": { "block": "god" },
 "Z":  { "block": "screen" },
 "FB": { "block": "lead" },
-"Y": { "block": "kick", "note": "You are the widest man we have — if he beats you outside, it is a touchdown." }
+"Y": { "block": "kick", "note": "Do not let him outside." }
 ```
 
 `generator/blocking.py` resolves that against a real defensive front and produces both
@@ -397,7 +402,7 @@ typing three versions of it — and it is why a blocker no longer has a `rule` o
 | `screen` | Get in a defensive back's way and stay there. | |
 | `decoy` | Sell a fake. **Keeps its hand-drawn `path`** — the lie copies another play's path, which is not derivable from the defence. Give it `sell`. | `sell`, `path` |
 | `protect` | Pass block. A lineman steps back and sets; a back beside a shotgun quarterback steps up and out to pick up the rush. Nobody picks a man before the snap. | |
-| `man` | Block the defender the coach names. **Only under `fronts`**, because a label means a man in one front. `help` adds a first stop on another man; `via` is waypoints to get round somebody first, with `how` saying so in words; `with` names the teammate on the same man, for a double team ("…double team the W with the tailback"). | `man`, `help`, `via`, `how`, `with` |
+| `man` | Block the defender the coach names. **Only under `fronts`**, because a label means a man in one front. `help` adds a first stop on another man; `via` is waypoints to get round somebody first, with `how` saying so in words; `with` is the position key of the teammate on the same man, for a double team (`"with": "TB"` reads "Double the ROLB with the TB."). | `man`, `help`, `via`, `how`, `with` |
 
 `target` names a linebacker by job: `playside` (the innermost one actually on the
 playside — the man who fills the hole), `middle`, `backside` or `outside`. **They are
@@ -426,7 +431,7 @@ only; every other front still works its blocks out from the intents above.
 "fronts": {
   "4-4": {
     "C":  { "block": "man", "man": "S", "help": "RT" },
-    "RH": { "block": "man", "man": "R", "how": "Bubble around the right tight end",
+    "RH": { "block": "man", "man": "R", "how": "Bubble around the Y",
             "via": [[3.4, 2.0], [3.6, 4.2]] }
   }
 }
@@ -503,37 +508,43 @@ exact bug this whole system exists to prevent, and it is invisible unless you lo
 
 ## Every left-handed play is written by hand
 
-Neither formation is symmetric — the Z is split to the right on every snap, so flipping
+No formation is symmetric — the Z is split to the right on every snap, so flipping
 a play would flip his path and leave him aligned on the same side. There is no
 `mirror_of` and no mirroring machinery; a left-handed play is its own file.
 
 A left-handed play that leaves the Z on the right is a different play, a blocker short
 on the side the ball goes, and `--audit` will tell you so.
 
-**A play that moves the slot says so in its call.** `I Formation Z Left 37 Handoff` and
-`Split Formation Z Left 29 Toss` both do, each mirroring its right-hand play so the slot is out
+**A play that moves the Z says so in its call.** `I Formation Z Left 37 Handoff` and
+`Split Formation Z Left 29 Toss` both do, each mirroring its right-hand play so the Z is out
 there on the side the ball goes. Use `alignment` to move him and name his side in the
 call; a play that moves somebody silently is a play nobody can call.
 
 ## House style for rules
 
-- One assignment per player, phrased as a command to an eight-year-old.
-- Say what to do, then the one thing that makes it fail. "Block down on the first
-  defender inside you. Do not let him cross your face."
-- Use playside/backside, not left/right, except where the direction is the point.
-- Coaching points are for the coach, not the player — when to call it, what to drill,
-  what it looks like when it goes wrong.
+`generator/test_assignments.py` enforces these:
+
+- **An assignment is a short command, 13 words at most.** "Take the handoff. Run outside
+  the RT." It is read to an eight-year-old.
+- **Call a man by the letters on the diagram**: QB, FB, TB, X, Y, Z, RT, ROLB. Never "the
+  tailback", "the tight end" or "the slot". One man, one name.
+- **At most three coaching points, 20 words each.** They are for the coach: when to call
+  it, what to drill.
+- **The left play says exactly what the right play says, mirrored.**
+
+Every blocker's sentence is written once, in `blocking.py`. Change it there and all the
+cards change.
 
 ## Before adding a formation or a play
 
 The system is the seven-man line (`X` … `Y`), a quarterback, and a
 backfield of either a stacked I (`FB` + `TB`, one behind the other), split backs
 (`FB` + `TB`, one either side of the ball — Split Formation and Shotgun),
-Wishbone (`FB` + `LH` + `RH`), or empty Trips (`FB` + `TB` + `Z` bunched,
-nobody behind the quarterback). A slot (`Z`) is the split man when the
+Wishbone (`FB` + `LH` + `RH`), or Trips (`FB` alone behind the
+quarterback, `TB` and `Z` either side of the wide end). The `Z` is the split man when the
 look has one; Wishbone does not, so it simply has nobody screening the corner and
-the call has no Z phrase at all. Trips names the bunch (`Trips Right` /
-`Trips Left`) and moves 2, 3 and 4 together. A new formation that keeps
+the call has no Z phrase at all. Trips names the wide side (`Trips Right` /
+`Trips Left`) and moves the end, `TB` and `Z` together. A new formation that keeps
 those keys drops in: give it `formation.json`
 (alignment, `backs`) and plays that name a scheme and write
 the paths. Power in the new look is `"scheme": "Power"` plus the handoff —

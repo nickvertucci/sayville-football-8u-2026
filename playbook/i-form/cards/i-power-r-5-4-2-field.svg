@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="702" height="472" viewBox="0 27 702 472" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
-<title>I Formation - Z Right - 36 Handoff — I Formation Z Right 36 Handoff vs 5-4-2</title>
+<title>I Formation - Z Right - 36 Handoff vs 5-4-2</title>
 <rect x="0" y="0" width="702" height="513" fill="#ffffff"/>
 <line x1="0" y1="459.0" x2="702" y2="459.0" stroke="#c8cdd6" stroke-width="1"/>
 <line x1="0" y1="189.0" x2="702" y2="189.0" stroke="#c8cdd6" stroke-width="1"/>
@@ -32,11 +32,11 @@
 <line x1="455.2" y1="314.6" x2="473.6" y2="314.6" stroke="#14213d" stroke-width="3.0" stroke-linecap="round"/>
 <path d="M502.2,364.5 L443.1,119.9" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="434.1" y1="122.0" x2="452.0" y2="117.7" stroke="#14213d" stroke-width="3.0" stroke-linecap="round"/>
-<path d="M351.0,364.5 L383.4,378.0 L432.0,396.9 L475.2,407.7" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M351.0,364.5 C356.4,366.8 369.9,372.6 383.4,378.0 C396.9,383.4 418.0,392.3 432.0,396.9 C446.0,401.5 461.6,404.3 467.5,405.8" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
 <polygon points="475.2,407.7 464.0,409.7 466.3,400.7" fill="#14213d"/>
 <path d="M351.0,413.1 L413.1,313.2 L445.5,259.2" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="437.6" y1="254.5" x2="453.4" y2="263.9" stroke="#14213d" stroke-width="3.0" stroke-linecap="round"/>
-<path d="M351.0,472.5 C356.4,465.8 371.7,448.2 383.4,432.0 C395.1,415.8 411.3,393.8 421.2,375.3 C431.1,356.9 438.3,341.1 442.8,321.3 C447.3,301.5 447.3,267.3 448.2,256.5" fill="none" stroke="#b3001b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.0,472.5 C356.4,465.8 371.7,448.2 383.4,432.0 C395.1,415.8 411.3,393.8 421.2,375.3 C431.1,356.9 438.4,339.3 442.8,321.3 C447.2,303.3 446.6,276.1 447.3,267.0" fill="none" stroke="#b3001b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="448.2,256.5 453.2,270.8 440.9,269.7" fill="#b3001b"/>
 
 <rect x="224.1" y="324.0" width="27.0" height="27.0" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2.6"/>
@@ -61,17 +61,17 @@
 <text x="351.0" y="417.6" text-anchor="middle" font-size="13" font-weight="700" fill="#14213d">FB</text>
 <circle cx="351.0" cy="472.5" r="13.5" fill="#ffffff" stroke="#b3001b" stroke-width="2.6"/>
 <text x="351.0" y="477.0" text-anchor="middle" font-size="13" font-weight="700" fill="#b3001b">TB</text>
-<text x="237.6" y="284.5" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LDE</text>
-<text x="286.2" y="284.5" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LDT</text>
-<text x="351.0" y="284.5" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">NT</text>
-<text x="415.8" y="284.5" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">RDT</text>
-<text x="464.4" y="284.5" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">RDE</text>
-<text x="205.2" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LOLB</text>
-<text x="310.5" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LILB</text>
-<text x="391.5" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">RILB</text>
-<text x="496.8" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">ROLB</text>
-<text x="261.9" y="90.2" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LS</text>
-<text x="440.1" y="90.2" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">RS</text>
+<text x="237.6" y="284.5" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LDE</text>
+<text x="286.2" y="284.5" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LDT</text>
+<text x="351.0" y="284.5" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">NT</text>
+<text x="415.8" y="284.5" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">RDT</text>
+<text x="464.4" y="284.5" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">RDE</text>
+<text x="205.2" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LOLB</text>
+<text x="310.5" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LILB</text>
+<text x="391.5" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">RILB</text>
+<text x="496.8" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">ROLB</text>
+<text x="261.9" y="90.2" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LS</text>
+<text x="440.1" y="90.2" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">RS</text>
 <rect x="624.4" y="35.0" width="69.6" height="52.0" rx="8" fill="#ffffff" stroke="#111318" stroke-width="3"/><text x="659.2" y="75.0" text-anchor="middle" font-size="40" font-weight="800" fill="#111318">#1</text>
-<text x="12.0" y="45.0" font-size="4.3" font-weight="700" fill="#111318">I Formation - Z Right - 36 Handoff</text>
+<text x="12.0" y="55.0" font-size="18" font-weight="700" fill="#111318" stroke="#fff" stroke-width="4" paint-order="stroke">I Formation - Z Right - 36 Handoff</text>
 </svg>

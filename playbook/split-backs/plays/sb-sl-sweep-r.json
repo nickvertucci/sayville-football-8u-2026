@@ -1,6 +1,5 @@
 {
   "id": "sb-sl-sweep-r",
-  "order": 26,
   "formation": "split-backs",
   "name": "Split Formation - Z Left - Z Sweep Right",
   "code": "24",
@@ -10,66 +9,35 @@
   "direction": "right",
   "ball_carrier": "Z",
   "alignment": {
-    "Z": [
-      -5.6,
-      -1.5
-    ]
+    "Z": [-5.6, -1.5]
   },
   "assignments": {
     "Z": {
-      "rule": "At the snap run flat across the backfield, take the handoff at full speed and get to the right edge. Turn up in the alley behind the fullback.",
+      "rule": "No motion. Take the handoff. Sweep right.",
       "type": "run",
       "path": [
-        [
-          4.0,
-          -0.8
-        ],
-        [
-          7.0,
-          -1.0
-        ],
-        [
-          11.5,
-          -0.8
-        ],
-        [
-          13.6,
-          0.6
-        ],
-        [
-          14.0,
-          2.2
-        ],
-        [
-          14.0,
-          5.2
-        ],
-        [
-          14.0,
-          8.2
-        ]
+        [4.0, -0.8],
+        [7.0, -1.0],
+        [11.5, -0.8],
+        [13.6, 0.6],
+        [14.0, 2.2],
+        [14.0, 5.2],
+        [14.0, 8.2]
       ]
     },
     "QB": {
-      "rule": "Hand the ball to the slot as he runs past you, then fake the handoff to the tailback going left.",
+      "rule": "Hand to the Z as he crosses. Fake left.",
       "type": "fake",
       "path": [
-        [
-          -0.4,
-          -0.5
-        ],
-        [
-          -1.2,
-          -1.4
-        ]
+        [-0.4, -0.5],
+        [-1.2, -1.4]
       ]
     }
   },
   "coaching_points": [
-    "The slot runs flat and fast across the backfield. The handoff is at full speed, so the quarterback just puts it in his belly.",
-    "After the handoff the quarterback carries out his fake to the tailback going left. It is what holds the backside.",
-    "The fullback bubbles out ahead of the slot and takes the corner. The slot stays behind him and turns up in the alley.",
-    "Both backs bubble around the Y. The tailback takes the outside linebacker and the fullback carries on out to the corner — the Z has the ball, so nobody else is out there to screen him."
+    "No motion. The runner stays in his stance until the snap.",
+    "Handoff at full speed. The QB just puts it in his belly.",
+    "Both backs go around the Y: the TB on the linebacker, the FB outside."
   ],
   "fronts": {
     "4-4": {
@@ -78,10 +46,7 @@
         "man": "ROLB",
         "how": "Bubble around the Y",
         "via": [
-          [
-            7.0,
-            1.8
-          ]
+          [7.0, 1.8]
         ]
       },
       "FB": {
@@ -89,14 +54,8 @@
         "man": "RC",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ],
-          [
-            4.3,
-            3.8
-          ]
+          [2.6, 1.8],
+          [4.3, 3.8]
         ]
       }
     },
@@ -106,10 +65,7 @@
         "man": "ROLB",
         "how": "Bubble around the Y",
         "via": [
-          [
-            7.0,
-            1.8
-          ]
+          [7.0, 1.8]
         ]
       },
       "FB": {
@@ -117,14 +73,8 @@
         "man": "RC",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ],
-          [
-            4.3,
-            3.8
-          ]
+          [2.6, 1.8],
+          [4.3, 3.8]
         ]
       }
     },
@@ -134,10 +84,7 @@
         "man": "ROLB",
         "how": "Bubble around the Y",
         "via": [
-          [
-            7.0,
-            1.8
-          ]
+          [7.0, 1.8]
         ]
       },
       "FB": {
@@ -145,14 +92,8 @@
         "man": "RS",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ],
-          [
-            4.3,
-            3.8
-          ]
+          [2.6, 1.8],
+          [4.3, 3.8]
         ]
       }
     }

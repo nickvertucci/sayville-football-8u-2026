@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="702" height="838" viewBox="0 0 702 838" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="702" height="684" viewBox="0 0 702 684" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="0" y="0" width="702" height="58" fill="#14213d"/>
-<text x="18" y="26" font-size="19.0" font-weight="700" fill="#ffffff">I Formation - Z Right - 32 Handoff</text>
-<text x="18" y="45" font-size="11.5" fill="#a9b4c7">RUN  •  I Formation  •  vs 4-4</text>
-<rect x="386.0" y="13" width="298.0" height="31" rx="6" fill="#ffffff" fill-opacity="0.12" stroke="#8593ad" stroke-width="1"/>
-<text x="535.0" y="34" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff" letter-spacing="0.5">I Formation Z Right 32 Handoff</text>
+<rect width="100%" height="58" fill="#14213d"/>
+<text x="18" y="28" font-size="21" font-weight="700" fill="#ffffff">I Formation - Z Right - 32 Handoff</text>
+<text x="18" y="47" font-size="12" fill="#a9b4c7">RUN  •  I Formation  •  vs 4-4</text>
 <clipPath id="fieldclip"><rect x="0" y="58" width="702" height="472"/></clipPath>
 <g clip-path="url(#fieldclip)"><g transform="translate(-0.0,31.0)">
 <rect x="0" y="0" width="702" height="513" fill="#ffffff"/>
@@ -39,11 +37,11 @@
 <line x1="445.0" y1="317.3" x2="461.7" y2="309.6" stroke="#14213d" stroke-width="3.0" stroke-linecap="round"/>
 <path d="M502.2,364.5 L600.8,215.5" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="593.1" y1="210.4" x2="608.4" y2="220.5" stroke="#14213d" stroke-width="3.0" stroke-linecap="round"/>
-<path d="M351.0,364.5 L329.4,375.3 L291.6,391.5 L253.8,402.3" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M351.0,364.5 C347.4,366.3 339.3,370.8 329.4,375.3 C319.5,379.8 302.9,387.4 291.6,391.5 C280.3,395.6 266.5,398.7 261.4,400.1" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
 <polygon points="253.8,402.3 262.5,395.0 265.0,403.9" fill="#14213d"/>
 <path d="M351.0,413.1 C354.6,396.9 362.0,348.6 372.6,315.9 C383.2,283.2 407.7,233.3 414.7,216.8" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="406.3" y1="213.2" x2="423.2" y2="220.4" stroke="#14213d" stroke-width="3.0" stroke-linecap="round"/>
-<path d="M351.0,472.5 C353.2,461.2 361.4,427.5 364.5,405.0 C367.6,382.5 369.0,353.2 369.9,337.5 C370.8,321.8 369.4,326.2 369.9,310.5 C370.3,294.8 371.7,265.5 372.6,243.0 C373.5,220.5 374.9,186.8 375.3,175.5" fill="none" stroke="#b3001b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.0,472.5 C353.2,461.2 361.4,427.5 364.5,405.0 C367.6,382.5 369.0,353.2 369.9,337.5 C370.8,321.8 369.4,326.2 369.9,310.5 C370.3,294.8 371.8,263.7 372.6,243.0 C373.4,222.3 374.5,195.6 374.9,186.1" fill="none" stroke="#b3001b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="375.3,175.5 380.9,189.5 368.6,189.0" fill="#b3001b"/>
 
 <rect x="224.1" y="324.0" width="27.0" height="27.0" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2.6"/>
@@ -68,55 +66,42 @@
 <text x="351.0" y="417.6" text-anchor="middle" font-size="13" font-weight="700" fill="#14213d">FB</text>
 <circle cx="351.0" cy="472.5" r="13.5" fill="#ffffff" stroke="#b3001b" stroke-width="2.6"/>
 <text x="351.0" y="477.0" text-anchor="middle" font-size="13" font-weight="700" fill="#b3001b">TB</text>
-<text x="253.8" y="284.5" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LDE</text>
-<text x="313.2" y="284.5" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LDG</text>
-<text x="388.8" y="284.5" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">RDG</text>
-<text x="448.2" y="284.5" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">RDE</text>
-<text x="226.8" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LOLB</text>
-<text x="283.5" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LILB</text>
-<text x="418.5" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">RILB</text>
-<text x="475.2" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">ROLB</text>
-<text x="94.5" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">LC</text>
-<text x="607.5" y="187.3" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">RC</text>
-<text x="351.0" y="90.2" text-anchor="middle" font-size="12.5" fill="#9aa2ae" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">FS</text>
+<text x="253.8" y="284.5" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LDE</text>
+<text x="313.2" y="284.5" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LDG</text>
+<text x="388.8" y="284.5" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">RDG</text>
+<text x="448.2" y="284.5" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">RDE</text>
+<text x="226.8" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LOLB</text>
+<text x="283.5" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LILB</text>
+<text x="418.5" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">RILB</text>
+<text x="475.2" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">ROLB</text>
+<text x="94.5" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">LC</text>
+<text x="607.5" y="187.3" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">RC</text>
+<text x="351.0" y="90.2" text-anchor="middle" font-size="13" fill="#5b6472" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">FS</text>
 <rect x="624.4" y="35.0" width="69.6" height="52.0" rx="8" fill="#ffffff" stroke="#111318" stroke-width="3"/><text x="659.2" y="75.0" text-anchor="middle" font-size="40" font-weight="800" fill="#111318">#7</text>
 </g></g>
 <line x1="18" y1="540" x2="684" y2="540" stroke="#c8cdd6" stroke-width="1"/>
 <text x="18" y="560" font-size="11" font-weight="700" fill="#5b6472" letter-spacing="1">ASSIGNMENTS</text>
 <text x="18" y="578" font-size="12" font-weight="700" fill="#111318">X</text>
-<text x="52" y="578" font-size="12" fill="#111318">Defensive end on your inside shoulder. Cut him</text>
-<text x="52" y="596" font-size="12" fill="#111318">off — get between him and the ball.</text>
-<text x="18" y="612" font-size="12" font-weight="700" fill="#111318">LT</text>
-<text x="52" y="612" font-size="12" fill="#111318">D — nothing in your gap and nobody on you. Go</text>
-<text x="52" y="630" font-size="12" fill="#111318">downfield and get the left inside linebacker.</text>
-<text x="18" y="646" font-size="12" font-weight="700" fill="#111318">LG</text>
-<text x="52" y="646" font-size="12" fill="#111318">O — your gap is empty, so take the defensive</text>
-<text x="52" y="664" font-size="12" fill="#111318">guard on you. Hands inside, pads under his,</text>
-<text x="52" y="680" font-size="12" fill="#111318">drive him back.</text>
-<text x="18" y="698" font-size="12" font-weight="700" fill="#111318">C</text>
-<text x="52" y="698" font-size="12" fill="#111318">D — nothing in your gap and nobody on you. Go</text>
-<text x="52" y="714" font-size="12" fill="#111318">downfield and get the right inside linebacker.</text>
-<text x="18" y="732" font-size="12" font-weight="700" fill="#111318">RG</text>
-<text x="52" y="732" font-size="12" fill="#111318">O — your gap is empty, so take the defensive</text>
-<text x="52" y="748" font-size="12" fill="#111318">guard on you. Hands inside, pads under his,</text>
-<text x="52" y="766" font-size="12" fill="#111318">drive him back.</text>
-<text x="18" y="782" font-size="12" font-weight="700" fill="#111318">RT</text>
-<text x="52" y="782" font-size="12" fill="#111318">D — nothing in your gap and nobody on you. Go</text>
-<text x="52" y="800" font-size="12" fill="#111318">downfield and get the right outside</text>
-<text x="52" y="816" font-size="12" fill="#111318">linebacker.</text>
+<text x="52" y="578" font-size="12" fill="#111318">Cut off the LDE.</text>
+<text x="18" y="596" font-size="12" font-weight="700" fill="#111318">LT</text>
+<text x="52" y="596" font-size="12" fill="#111318">D — climb to the LILB.</text>
+<text x="18" y="612" font-size="12" font-weight="700" fill="#111318">LG</text>
+<text x="52" y="612" font-size="12" fill="#111318">O — drive the LDG back.</text>
+<text x="18" y="630" font-size="12" font-weight="700" fill="#111318">C</text>
+<text x="52" y="630" font-size="12" fill="#111318">D — climb to the RILB.</text>
+<text x="18" y="646" font-size="12" font-weight="700" fill="#111318">RG</text>
+<text x="52" y="646" font-size="12" fill="#111318">O — drive the RDG back.</text>
+<text x="18" y="664" font-size="12" font-weight="700" fill="#111318">RT</text>
+<text x="52" y="664" font-size="12" fill="#111318">D — climb to the ROLB.</text>
 <text x="351" y="578" font-size="12" font-weight="700" fill="#111318">Y</text>
-<text x="385" y="578" font-size="12" fill="#111318">Defensive end on your inside shoulder. Turn</text>
-<text x="385" y="596" font-size="12" fill="#111318">him inside. The ball goes around behind you.</text>
-<text x="351" y="612" font-size="12" font-weight="700" fill="#111318">Z</text>
-<text x="385" y="612" font-size="12" fill="#111318">Block the right corner.</text>
-<text x="351" y="630" font-size="12" font-weight="700" fill="#111318">QB</text>
-<text x="385" y="630" font-size="12" fill="#111318">Open right, hand to the tailback, then fake</text>
-<text x="385" y="646" font-size="12" fill="#111318">the boot left. It holds the backside end.</text>
-<text x="351" y="664" font-size="12" font-weight="700" fill="#111318">FB</text>
-<text x="385" y="664" font-size="12" fill="#111318">Lead through the hole, then block the right</text>
-<text x="385" y="680" font-size="12" fill="#111318">inside linebacker.</text>
-<text x="351" y="698" font-size="12" font-weight="700" fill="#111318">TB</text>
-<text x="385" y="698" font-size="12" fill="#111318">Take the handoff downhill between the center</text>
-<text x="385" y="714" font-size="12" fill="#111318">and the right guard, following the fullback.</text>
-<text x="385" y="732" font-size="12" fill="#111318">Do not bounce it.</text>
+<text x="385" y="578" font-size="12" fill="#111318">Turn the RDE inside.</text>
+<text x="351" y="596" font-size="12" font-weight="700" fill="#111318">Z</text>
+<text x="385" y="596" font-size="12" fill="#111318">Block the RC.</text>
+<text x="351" y="612" font-size="12" font-weight="700" fill="#111318">QB</text>
+<text x="385" y="612" font-size="12" fill="#111318">Open right. Hand to the TB. Fake left.</text>
+<text x="351" y="630" font-size="12" font-weight="700" fill="#111318">FB</text>
+<text x="385" y="630" font-size="12" fill="#111318">Lead through the hole. Block the RILB.</text>
+<text x="351" y="646" font-size="12" font-weight="700" fill="#111318">TB</text>
+<text x="385" y="646" font-size="12" fill="#111318">Take the handoff. Follow the FB between the C</text>
+<text x="385" y="664" font-size="12" fill="#111318">and RG.</text>
 </svg>

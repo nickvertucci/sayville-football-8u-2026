@@ -1,6 +1,5 @@
 {
   "id": "sg-rb-toss-l",
-  "order": 6,
   "formation": "shotgun",
   "name": "Shotgun - Z Left - 29 Toss",
   "code": "38",
@@ -10,60 +9,33 @@
   "direction": "left",
   "ball_carrier": "FB",
   "alignment": {
-    "Z": [
-      -5.6,
-      -1.5
-    ]
+    "Z": [-5.6, -1.5]
   },
   "assignments": {
     "QB": {
-      "rule": "Hand the ball to the fullback as he crosses in front of you, then fake a run to the right.",
+      "rule": "Hand to the FB as he crosses. Fake right.",
       "type": "fake",
       "path": [
-        [
-          0.8,
-          -0.2
-        ],
-        [
-          3.8,
-          0.2
-        ]
+        [0.8, -0.2],
+        [3.8, 0.2]
       ]
     },
     "FB": {
-      "rule": "Cross in front of the quarterback, take the handoff going left and get to the edge behind the tailback. Turn up outside his block.",
+      "rule": "Cross in front of the QB. Take the handoff. Get outside the X.",
       "type": "run",
       "path": [
-        [
-          -1.2,
-          0.7
-        ],
-        [
-          -5.0,
-          1.0
-        ],
-        [
-          -9.0,
-          2.8
-        ],
-        [
-          -9.0,
-          5.3
-        ],
-        [
-          -9.0,
-          8.5
-        ],
-        [
-          -9.0,
-          12.0
-        ]
+        [-1.2, 0.7],
+        [-5.0, 1.0],
+        [-9.0, 2.8],
+        [-9.0, 5.3],
+        [-9.0, 8.5],
+        [-9.0, 12.0]
       ]
     }
   },
   "coaching_points": [
-    "The handoff happens in front of the quarterback: the fullback crosses close and flat, and the quarterback puts it in his belly.",
-    "The fullback stays behind the tailback until the block is made, then turns it up. Running past his blocker is how the sweep loses yards.",
-    "The quarterback's fake to the right has to be real. It is what holds the backside."
+    "The FB crosses close and flat. The QB puts it in his belly.",
+    "The FB stays behind the TB until the block is made, then turns up.",
+    "The QB finishes his fake right. It holds the backside."
   ]
 }

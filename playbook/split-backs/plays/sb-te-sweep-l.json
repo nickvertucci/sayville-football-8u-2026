@@ -1,74 +1,43 @@
 {
   "id": "sb-te-sweep-l",
-  "order": 28,
   "formation": "split-backs",
   "name": "Split Formation - Z Left - Y Sweep Left",
   "code": "26",
   "call": "Split Formation Z Left Y Sweep Left",
-  "type": "run",
+  "type": "run",
   "scheme": "Sweep",
   "direction": "left",
   "ball_carrier": "Y",
   "alignment": {
-    "Z": [
-      -5.6,
-      -1.5
-    ]
+    "Z": [-5.6, -1.5]
   },
   "assignments": {
     "Y": {
-      "rule": "Stay down in your stance — no motion. At the snap run flat behind the quarterback, take the handoff at full speed and get to the left edge. Turn up outside the backs.",
+      "rule": "No motion. Take the handoff. Sweep left.",
       "type": "run",
       "path": [
-        [
-          -2.2,
-          -1.9
-        ],
-        [
-          -5.2,
-          -2.1
-        ],
-        [
-          -10.7,
-          -1.5
-        ],
-        [
-          -11.2,
-          0.7
-        ],
-        [
-          -11.2,
-          4.1
-        ],
-        [
-          -11.2,
-          7.5
-        ]
+        [-2.2, -1.9],
+        [-5.2, -2.1],
+        [-10.7, -1.5],
+        [-11.2, 0.7],
+        [-11.2, 4.1],
+        [-11.2, 7.5]
       ]
     },
     "QB": {
-      "rule": "Open left and hand the ball to the right tight end as he comes across behind you, then fake a run to the right.",
+      "rule": "Hand to the Y as he crosses. Fake right.",
       "type": "fake",
       "path": [
-        [
-          -0.9,
-          -0.8
-        ],
-        [
-          0.8,
-          -1.0
-        ],
-        [
-          3.6,
-          -0.8
-        ]
+        [-0.9, -0.8],
+        [0.8, -1.0],
+        [3.6, -0.8]
       ]
     }
   },
   "coaching_points": [
-    "No motion before the snap. The end stays down in his stance, so the play is legal and nothing tips it off.",
-    "The handoff is the whole play: the quarterback opens left and puts the ball in the end's belly at full speed, then carries out his fake.",
-    "Both backs bubble around the X — out and around, never up into the line. The tailback takes the outside linebacker and the fullback carries on outside to help the Z on the corner. They used to double the same linebacker between them, which left the corner alone against one blocker on the play that has to get outside him."
+    "No motion. The runner stays in his stance until the snap.",
+    "Handoff at full speed. The QB just puts it in his belly.",
+    "Both backs go around the X: the TB on the linebacker, the FB outside to help the Z."
   ],
   "fronts": {
     "4-4": {
@@ -77,10 +46,7 @@
         "man": "LOLB",
         "how": "Bubble around the X",
         "via": [
-          [
-            -2.6,
-            1.8
-          ]
+          [-2.6, 1.8]
         ]
       },
       "FB": {
@@ -89,14 +55,8 @@
         "with": "Z",
         "how": "Bubble around the X",
         "via": [
-          [
-            -7.0,
-            1.8
-          ],
-          [
-            -8.7,
-            3.8
-          ]
+          [-7.0, 1.8],
+          [-8.7, 3.8]
         ]
       }
     },
@@ -106,10 +66,7 @@
         "man": "LOLB",
         "how": "Bubble around the X",
         "via": [
-          [
-            -2.6,
-            1.8
-          ]
+          [-2.6, 1.8]
         ]
       },
       "FB": {
@@ -118,14 +75,8 @@
         "with": "Z",
         "how": "Bubble around the X",
         "via": [
-          [
-            -7.0,
-            1.8
-          ],
-          [
-            -8.7,
-            3.8
-          ]
+          [-7.0, 1.8],
+          [-8.7, 3.8]
         ]
       }
     },
@@ -135,10 +86,7 @@
         "man": "LOLB",
         "how": "Bubble around the X",
         "via": [
-          [
-            -2.6,
-            1.8
-          ]
+          [-2.6, 1.8]
         ]
       },
       "FB": {
@@ -147,14 +95,8 @@
         "with": "Z",
         "how": "Bubble around the X",
         "via": [
-          [
-            -7.0,
-            1.8
-          ],
-          [
-            -8.7,
-            3.8
-          ]
+          [-7.0, 1.8],
+          [-8.7, 3.8]
         ]
       }
     }

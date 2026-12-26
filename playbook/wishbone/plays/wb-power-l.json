@@ -1,6 +1,5 @@
 {
   "id": "wb-power-l",
-  "order": 2,
   "formation": "wishbone",
   "name": "Wishbone - 37 Handoff",
   "code": "52",
@@ -11,63 +10,36 @@
   "ball_carrier": "LH",
   "assignments": {
     "QB": {
-      "rule": "Open left, hand to the left halfback, then fake the boot. It holds the backside end.",
+      "rule": "Open left. Hand to the LH. Fake left.",
       "type": "fake",
       "path": [
-        [
-          -1.2,
-          -0.5
-        ],
-        [
-          -3.0,
-          -1.2
-        ],
-        [
-          -4.6,
-          -1.6
-        ]
+        [-1.2, -0.5],
+        [-3.0, -1.2],
+        [-4.6, -1.6]
       ]
     },
     "LH": {
-      "rule": "Take the handoff downhill at our tackle's outside hip, following the fullback. Never bounce it outside.",
+      "rule": "Take the handoff. Follow the FB between the LT and X.",
       "type": "run",
       "path": [
-        [
-          -0.6,
-          1.8
-        ],
-        [
-          -1.2,
-          3.6
-        ],
-        [
-          -1.4,
-          5.6
-        ],
-        [
-          -1.5,
-          8.0
-        ]
+        [-0.6, 1.8],
+        [-1.2, 3.6],
+        [-1.4, 5.6],
+        [-1.5, 8.0]
       ]
     },
     "RH": {
-      "rule": "Run hard to the right like you have the ball. You are what holds the backside.",
+      "rule": "Fake a run right.",
       "type": "fake",
       "path": [
-        [
-          1.8,
-          0.2
-        ],
-        [
-          5.6,
-          0.6
-        ]
+        [1.8, 0.2],
+        [5.6, 0.6]
       ]
     }
   },
   "coaching_points": [
-    "This is Power without a slot, and it changes nothing on the line: the left tight end takes the end man, same as always. The yards are inside that block.",
-    "The fullback leads through the hole. His man is whoever shows, not a man he picks before the snap \u2014 including the outside linebacker if that is who fills.",
-    "The left halfback's most common mistake is bouncing it wide. Make him run it tight until it is automatic."
+    "The same Power, without a Z. The X takes the end.",
+    "The FB blocks whoever shows in the hole.",
+    "The yards are inside the X. Do not bounce it wide."
   ]
 }

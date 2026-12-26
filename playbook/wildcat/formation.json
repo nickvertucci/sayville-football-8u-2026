@@ -3,54 +3,21 @@
   "order": 8,
   "name": "Wildcat",
   "family": "Wildcat",
-  "summary": "One of the two backs takes the snap five yards deep and the other stands beside him to load the edge. The quarterback leaves the backfield and lines up beside the Z as a second wing.",
-  "personnel": "11 players, 2 tight ends, tailback at the snap, fullback beside him, 2 wings (the Z and the quarterback, side by side)",
-  "notes": "Seven on the line: the X, the five linemen and the Y, both ends tight. The Z and the quarterback are two wings side by side, a yard off the ball -- the Z a step outside the end, the quarterback a step outside the Z -- so the end stays eligible and the line stays seven. The call is three parts. Wildcat 2, Wildcat 3 or Wildcat Z is who takes the snap: the fullback, the tailback or the Z, five yards deep straight behind the center, with the other back level with him on the play's side to load the edge. Z 1 Right or Z 1 Left is where the Z and the quarterback line up as wings -- or 3 1 Right / 3 1 Left when the Z has the snap and the tailback is the wing beside the quarterback. Then the play: 28 or 29 Sweep for the fullback, 38 or 39 Sweep for the tailback, Z Sweep Right or Left for the Z, always toward the wings.",
+  "summary": "A back or the Z takes the snap. The QB lines up as a wing.",
+  "personnel": "2 ends, 2 wings, 2 backs",
+  "notes": "X and Y tight. Two wings side by side outside the end, a yard off the line. The man taking the snap is five yards behind the center with a lead back beside him. Wildcat 2, 3 or Z names who takes the snap: FB, TB or Z.",
   "alignment": {
-    "X": [
-      -4.2,
-      -0.5
-    ],
-    "LT": [
-      -2.8,
-      -0.5
-    ],
-    "LG": [
-      -1.4,
-      -0.5
-    ],
-    "C": [
-      0.0,
-      -0.5
-    ],
-    "RG": [
-      1.4,
-      -0.5
-    ],
-    "RT": [
-      2.8,
-      -0.5
-    ],
-    "Y": [
-      4.2,
-      -0.5
-    ],
-    "Z": [
-      5.6,
-      -1.5
-    ],
-    "QB": [
-      7.0,
-      -1.5
-    ],
-    "TB": [
-      0.0,
-      -5.0
-    ],
-    "FB": [
-      1.5,
-      -5.0
-    ]
+    "X": [-4.2, -0.5],
+    "LT": [-2.8, -0.5],
+    "LG": [-1.4, -0.5],
+    "C": [0.0, -0.5],
+    "RG": [1.4, -0.5],
+    "RT": [2.8, -0.5],
+    "Y": [4.2, -0.5],
+    "Z": [5.6, -1.5],
+    "QB": [7.0, -1.5],
+    "TB": [0.0, -5.0],
+    "FB": [1.5, -5.0]
   },
   "eligible": [
     "X",
@@ -73,5 +40,10 @@
     "2",
     "3",
     "Z"
+  ],
+  "coaching_notes": [
+    "Count seven on the line every snap. Both wings are OFF the line.",
+    "Every play goes to the side the wings are on.",
+    "Rep the snap first. A bad one ends the play."
   ]
 }

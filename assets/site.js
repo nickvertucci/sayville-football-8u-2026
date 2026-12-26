@@ -57,6 +57,12 @@
    page too, where several plays are on one document at once. */
 (function () {
   var KEY = 'sayville.front.v2';
+  // The strip of plays opens on the one you are looking at, not on the first.
+  var here = document.querySelector('.playbar .active');
+  if (here) {
+    var bar = here.parentNode;
+    bar.scrollLeft = here.offsetLeft - bar.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2;
+  }
   var groups = [].slice.call(document.querySelectorAll('.play'));
   if (!groups.length) return;
 

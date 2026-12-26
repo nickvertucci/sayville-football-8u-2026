@@ -1,6 +1,5 @@
 {
   "id": "sg-te-out-r",
-  "order": 1,
   "formation": "shotgun",
   "name": "Shotgun - Z Right - Y Slant Pass Right",
   "code": "33",
@@ -11,27 +10,18 @@
   "ball_carrier": "Y",
   "assignments": {
     "Y": {
-      "rule": "Take one step up, then slant out flat toward the right sideline, almost along the line of scrimmage. Look for the ball right away.",
+      "rule": "One step up. Slant flat right. Look for the ball.",
       "type": "pass",
       "path": [
-        [
-          0.8,
-          0.6
-        ],
-        [
-          4.6,
-          1.1
-        ]
+        [0.8, 0.6],
+        [4.6, 1.1]
       ]
     },
     "QB": {
-      "rule": "Catch the snap, take one step and throw to the right tight end as he slants out. If he is covered, tuck it and run.",
+      "rule": "Catch the snap. One step. Throw to the Y. If covered, run.",
       "type": "pass",
       "path": [
-        [
-          0.0,
-          -0.6
-        ]
+        [0.0, -0.6]
       ]
     }
   },
@@ -44,8 +34,7 @@
     }
   },
   "coaching_points": [
-    "Everybody but the tight end and the Z pass blocks: step back, hands up, stay between your man and the quarterback.",
-    "The slant stays flat — one step up and out, almost on the line of scrimmage. Any deeper and he runs into the linebackers.",
-    "The quarterback throws it as soon as the tight end clears the end. If he is covered, tuck it and run — no second look."
+    "The Y slants flat, almost on the line. Any deeper and he meets the linebackers.",
+    "Throw as soon as the Y clears the end. If he is covered, run."
   ]
 }

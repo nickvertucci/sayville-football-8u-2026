@@ -1,67 +1,39 @@
 {
   "id": "i-te-sweep-r",
-  "order": 11,
   "formation": "i-form",
   "name": "I Formation - Z Right - X Sweep Right",
   "code": "3",
   "call": "I Formation Z Right X Sweep Right",
-  "type": "run",
+  "type": "run",
   "scheme": "Sweep",
   "direction": "right",
   "ball_carrier": "X",
   "assignments": {
     "X": {
-      "rule": "Stay down in your stance — no motion. At the snap run flat behind the quarterback, take the handoff at full speed and get to the right edge. Turn up outside the fullback.",
+      "rule": "No motion. Take the handoff. Sweep right.",
       "type": "run",
       "path": [
-        [
-          2.2,
-          -1.9
-        ],
-        [
-          5.2,
-          -2.1
-        ],
-        [
-          10.7,
-          -1.5
-        ],
-        [
-          11.2,
-          0.7
-        ],
-        [
-          11.2,
-          4.1
-        ],
-        [
-          11.2,
-          7.5
-        ]
+        [2.2, -1.9],
+        [5.2, -2.1],
+        [10.7, -1.5],
+        [11.2, 0.7],
+        [11.2, 4.1],
+        [11.2, 7.5]
       ]
     },
     "QB": {
-      "rule": "Open right and hand the ball to the left tight end as he comes across behind you, then fake a run to the left.",
+      "rule": "Hand to the X as he crosses. Fake left.",
       "type": "fake",
       "path": [
-        [
-          0.9,
-          -0.8
-        ],
-        [
-          -0.8,
-          -1.0
-        ],
-        [
-          -3.6,
-          -0.8
-        ]
+        [0.9, -0.8],
+        [-0.8, -1.0],
+        [-3.6, -0.8]
       ]
     }
   },
   "coaching_points": [
-    "No motion before the snap. The end stays down in his stance, so the play is legal and nothing tips it off.",
-    "The handoff is the whole play: the quarterback opens right and puts the ball in the end's belly at full speed, then carries out his fake.",
-    "Both backs bubble out to the right ahead of the end and double team the outside linebacker together. Two of them on him is what gets the end around the corner."
+    "No motion. The runner stays in his stance until the snap.",
+    "Handoff at full speed. The QB just puts it in his belly.",
+    "Both backs double the same man. That gets the X around the corner."
   ]
 }

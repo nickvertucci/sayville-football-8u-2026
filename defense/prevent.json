@@ -20,50 +20,17 @@
     "RS": "DB"
   },
   "alignment": {
-    "LDE": [
-      -9.8,
-      0.8
-    ],
-    "LDT": [
-      -2.4,
-      0.8
-    ],
-    "LDG": [
-      -1.2,
-      0.8
-    ],
-    "RDG": [
-      1.2,
-      0.8
-    ],
-    "RDT": [
-      2.4,
-      0.8
-    ],
-    "RDE": [
-      9.8,
-      0.8
-    ],
-    "LLB": [
-      -2.5,
-      5.0
-    ],
-    "RLB": [
-      2.5,
-      5.0
-    ],
-    "LS": [
-      -7.0,
-      10.0
-    ],
-    "MS": [
-      0.0,
-      10.0
-    ],
-    "RS": [
-      7.0,
-      10.0
-    ]
+    "LDE": [-9.8, 0.8],
+    "LDT": [-2.4, 0.8],
+    "LDG": [-1.2, 0.8],
+    "RDG": [1.2, 0.8],
+    "RDT": [2.4, 0.8],
+    "RDE": [9.8, 0.8],
+    "LLB": [-2.5, 5.0],
+    "RLB": [2.5, 5.0],
+    "LS": [-7.0, 10.0],
+    "MS": [0.0, 10.0],
+    "RS": [7.0, 10.0]
   },
   "position_names": {
     "LDE": "Left defensive end",
@@ -77,121 +44,88 @@
   },
   "assignments": {
     "LDE": {
-      "rule": "Seven yards outside their tackle, as the rule requires. You are not rushing — keep everything inside you and make the tackle.",
+      "rule": "Line up seven yards outside their tackle. Keep everything inside you.",
       "type": "read",
       "path": [
-        [
-          1.4,
-          -0.9
-        ]
+        [1.4, -0.9]
       ]
     },
     "LDT": {
-      "rule": "Head up on the man in front of you. Two hands on his chest and hold your ground. Do not shoot a gap.",
+      "rule": "Hands on your man. Hold your ground. No gaps.",
       "type": "read",
       "path": [
-        [
-          0.0,
-          -0.8
-        ]
+        [0.0, -0.8]
       ]
     },
     "LDG": {
-      "rule": "Head up on the man in front of you. Two hands on his chest and hold your ground. Do not shoot a gap.",
+      "rule": "Hands on your man. Hold your ground. No gaps.",
       "type": "read",
       "path": [
-        [
-          0.0,
-          -0.8
-        ]
+        [0.0, -0.8]
       ]
     },
     "RDG": {
-      "rule": "Head up on the man in front of you. Two hands on his chest and hold your ground. Do not shoot a gap.",
+      "rule": "Hands on your man. Hold your ground. No gaps.",
       "type": "read",
       "path": [
-        [
-          0.0,
-          -0.8
-        ]
+        [0.0, -0.8]
       ]
     },
     "RDT": {
-      "rule": "Head up on the man in front of you. Two hands on his chest and hold your ground. Do not shoot a gap.",
+      "rule": "Hands on your man. Hold your ground. No gaps.",
       "type": "read",
       "path": [
-        [
-          0.0,
-          -0.8
-        ]
+        [0.0, -0.8]
       ]
     },
     "RDE": {
-      "rule": "Seven yards outside their tackle, as the rule requires. You are not rushing — keep everything inside you and make the tackle.",
+      "rule": "Line up seven yards outside their tackle. Keep everything inside you.",
       "type": "read",
       "path": [
-        [
-          -1.4,
-          -0.9
-        ]
+        [-1.4, -0.9]
       ]
     },
     "LLB": {
-      "rule": "Five yards off the ball. Read it, then come up and make the tackle. Never move forward before the snap.",
+      "rule": "Five yards deep. Read the ball. Come up and tackle.",
       "type": "read",
       "path": [
-        [
-          -0.3,
-          -1.6
-        ]
+        [-0.3, -1.6]
       ]
     },
     "RLB": {
-      "rule": "Five yards off the ball. Read it, then come up and make the tackle. Never move forward before the snap.",
+      "rule": "Five yards deep. Read the ball. Come up and tackle.",
       "type": "read",
       "path": [
-        [
-          0.3,
-          -1.6
-        ]
+        [0.3, -1.6]
       ]
     },
     "LS": {
-      "rule": "Ten yards deep. Nothing gets behind you. Tackle what comes to you and let the clock run.",
+      "rule": "Ten yards deep. Nobody gets behind you.",
       "type": "read",
       "path": [
-        [
-          0.4,
-          -1.8
-        ]
+        [0.4, -1.8]
       ]
     },
     "MS": {
-      "rule": "Ten yards deep. Nothing gets behind you. Tackle what comes to you and let the clock run.",
+      "rule": "Ten yards deep. Nobody gets behind you.",
       "type": "read",
       "path": [
-        [
-          0.0,
-          -1.8
-        ]
+        [0.0, -1.8]
       ]
     },
     "RS": {
-      "rule": "Ten yards deep. Nothing gets behind you. Tackle what comes to you and let the clock run.",
+      "rule": "Ten yards deep. Nobody gets behind you.",
       "type": "read",
       "path": [
-        [
-          -0.4,
-          -1.8
-        ]
+        [-0.4, -1.8]
       ]
     }
   },
   "coaching_points": [
-    "This is not a call, it is a requirement. Rule 15.04 — the moment we go up by 18, after the extra point, this is the defense until the margin drops back under 18.",
-    "Our starting backfield, quarterback included, also has to come out on offense at the same time (15.03). On a roster of fifteen or more they leave the game — they do not slide to the line — and the board asks that we run it up the middle and not throw. Know all of that before it happens, not while an official is explaining it to you.",
-    "There are no mandatory substitutions on defense under this rule (15.07), so you can keep whoever is in.",
-    "Teach the kids why. We are up by three touchdowns against eight-year-olds — the job now is to be gracious, tackle cleanly and let the clock run."
+    "Required by rule 15.04 when we lead by 18, until the lead drops back under 18.",
+    "Our starting backfield, QB included, also comes out on offense (15.03).",
+    "No defensive substitutions are required (15.07).",
+    "Tackle cleanly and let the clock run."
   ],
   "legal": "Mandated by rule 15.04, which overrides the usual minimum of three linebackers — this front is required to have exactly two, five yards off, with three safeties ten yards deep. Ends are seven yards outside the offensive tackles per 15.05.",
   "exempt": [

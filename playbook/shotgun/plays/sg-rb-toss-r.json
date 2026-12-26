@@ -1,6 +1,5 @@
 {
   "id": "sg-rb-toss-r",
-  "order": 5,
   "formation": "shotgun",
   "name": "Shotgun - Z Right - 38 Toss",
   "code": "37",
@@ -11,53 +10,29 @@
   "ball_carrier": "TB",
   "assignments": {
     "QB": {
-      "rule": "Hand the ball to the tailback as he crosses in front of you, then fake a run to the left.",
+      "rule": "Hand to the TB as he crosses. Fake left.",
       "type": "fake",
       "path": [
-        [
-          -0.8,
-          -0.2
-        ],
-        [
-          -3.8,
-          0.2
-        ]
+        [-0.8, -0.2],
+        [-3.8, 0.2]
       ]
     },
     "TB": {
-      "rule": "Cross in front of the quarterback, take the handoff going right and get to the edge behind the fullback. Turn up outside his block.",
+      "rule": "Cross in front of the QB. Take the handoff. Get outside the Y.",
       "type": "run",
       "path": [
-        [
-          1.2,
-          0.7
-        ],
-        [
-          5.0,
-          1.0
-        ],
-        [
-          9.0,
-          2.8
-        ],
-        [
-          9.0,
-          5.3
-        ],
-        [
-          9.0,
-          8.5
-        ],
-        [
-          9.0,
-          12.0
-        ]
+        [1.2, 0.7],
+        [5.0, 1.0],
+        [9.0, 2.8],
+        [9.0, 5.3],
+        [9.0, 8.5],
+        [9.0, 12.0]
       ]
     }
   },
   "coaching_points": [
-    "The handoff happens in front of the quarterback: the tailback crosses close and flat, and the quarterback puts it in his belly.",
-    "The tailback stays behind the fullback until the block is made, then turns it up. Running past his blocker is how the sweep loses yards.",
-    "The quarterback's fake to the left has to be real. It is what holds the backside."
+    "The TB crosses close and flat. The QB puts it in his belly.",
+    "The TB stays behind the FB until the block is made, then turns up.",
+    "The QB finishes his fake left. It holds the backside."
   ]
 }

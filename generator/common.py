@@ -64,17 +64,67 @@ def form_label(form: dict) -> str:
     return form.get("family") or form["name"]
 
 
-def call_prefix(form: dict) -> str:
-    """The first word of this formation's calls, e.g. "I" or "Bone"."""
-    for play in form.get("_plays", []):
-        call = play.get("call", "")
-        if call:
-            return call.split()[0]
-    return form["name"]
-
-
 def ordered_positions(play: dict) -> list[str]:
     """Assignment keys in reading order, with anything unexpected kept at the end."""
     ordered = [p for p in CARD_ORDER if p in play["assignments"]]
     ordered += [p for p in play["assignments"] if p not in CARD_ORDER]
     return ordered
+
+
+# ------------------------------------------------------------- the order of a book --
+#
+# Every formation lists its plays the same way, and nobody types the order: it is
+# worked out from the call. Four groups, each inside out, and every right-hand play
+# followed by its left. A coach who has found the Toss in one formation knows where it
+# is in all of them, and a new play files itself.
+
+PLAY_GROUPS = ("Handoffs", "Tosses", "Sweeps", "Passes")
+
+
+def play_group(play: dict) -> str:
+    if play.get("type") == "pass":
+        return "Passes"
+    return {"Toss": "Tosses", "Sweep": "Sweeps"}.get(play.get("scheme"), "Handoffs")
+
+
+def play_pair(play: dict) -> str:
+    """The play without its side: i-power-r and i-power-l are both i-power."""
+    return re.sub(r"-[rl]$", "", play.get("id", ""))
+
+
+def _pair_rank(play: dict) -> tuple:
+    """Where a right/left pair sits inside its group, read off one of the two calls."""
+    call = play.get("call") or ""
+    m = re.search(r"\b(\d)(\d)\b", call)
+    back, hole = (int(m.group(1)), int(m.group(2))) if m else (9, 9)
+    group = play_group(play)
+    if group == "Sweeps":
+        # The backs by number, then the ends, then the Z.
+        who = 0 if m else (2 if play.get("ball_carrier") == "Z" else 1)
+        return (who, back, "Fake" in call)
+    if group == "Passes":
+        return (("Quick" in call) + 2 * ("Toss" in call), back)
+    return (hole, back)
+
+
+def book_order(plays: list[dict]) -> list[dict]:
+    """These plays in book order: group, inside out, right before left."""
+    # Both halves of a pair are ranked by the right-hand call, or 46 and 37 -- one
+    # play, two halfbacks -- would be filed apart.
+    lead = {}
+    for p in sorted(plays, key=lambda p: p.get("direction") != "right"):
+        lead.setdefault(play_pair(p), p)
+    return sorted(plays, key=lambda p: (
+        PLAY_GROUPS.index(play_group(p)), _pair_rank(lead[play_pair(p)]), play_pair(p),
+        p.get("direction") != "right", p.get("id", "")))
+
+
+def grouped(plays: list[dict]) -> list[tuple[str, list[dict]]]:
+    """Plays already in book order, split under their group headings."""
+    return [(g, ps) for g in PLAY_GROUPS
+            if (ps := [p for p in plays if play_group(p) == g])]
+
+
+def short_name(play: dict, form: dict) -> str:
+    """The name under a heading that already says the formation."""
+    return play["name"].removeprefix(form_label(form) + " - ")

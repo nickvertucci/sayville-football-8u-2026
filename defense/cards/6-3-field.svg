@@ -16,27 +16,27 @@
 <circle cx="351.0" cy="413.1" r="13.5" fill="#ffffff" stroke="#c2c8d2" stroke-width="2"/>
 <circle cx="272.7" cy="456.3" r="13.5" fill="#ffffff" stroke="#c2c8d2" stroke-width="2"/>
 <circle cx="429.3" cy="456.3" r="13.5" fill="#ffffff" stroke="#c2c8d2" stroke-width="2"/>
-<path d="M232.2,302.4 L221.4,337.5" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232.2,302.4 L223.7,329.9" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="221.4,337.5 220.0,326.2 228.9,329.0" fill="#b3001b"/>
-<path d="M286.2,302.4 L286.2,337.5" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M286.2,302.4 L286.2,329.6" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="286.2,337.5 281.6,327.1 290.8,327.1" fill="#b3001b"/>
-<path d="M318.6,302.4 L329.4,340.2" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M318.6,302.4 L327.2,332.6" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="329.4,340.2 322.1,331.5 331.0,329.0" fill="#b3001b"/>
-<path d="M383.4,302.4 L372.6,340.2" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M383.4,302.4 L374.8,332.6" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="372.6,340.2 371.0,329.0 379.9,331.5" fill="#b3001b"/>
-<path d="M415.8,302.4 L415.8,337.5" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M415.8,302.4 L415.8,329.6" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="415.8,337.5 411.2,327.1 420.4,327.1" fill="#b3001b"/>
-<path d="M469.8,302.4 L480.6,337.5" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M469.8,302.4 L478.3,329.9" fill="none" stroke="#b3001b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="480.6,337.5 473.1,329.0 482.0,326.2" fill="#b3001b"/>
-<path d="M280.8,270.0 L275.4,302.4" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M280.8,270.0 L276.7,294.6" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
 <polygon points="275.4,302.4 272.5,291.4 281.7,292.9" fill="#14213d"/>
-<path d="M351.0,270.0 L351.0,302.4" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M351.0,270.0 L351.0,294.5" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
 <polygon points="351.0,302.4 346.4,292.0 355.6,292.0" fill="#14213d"/>
-<path d="M421.2,270.0 L426.6,302.4" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M421.2,270.0 L425.3,294.6" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
 <polygon points="426.6,302.4 420.3,292.9 429.5,291.4" fill="#14213d"/>
-<path d="M135.0,270.0 L159.3,283.5" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M135.0,270.0 L152.4,279.6" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
 <polygon points="159.3,283.5 148.0,282.5 152.5,274.4" fill="#14213d"/>
-<path d="M567.0,270.0 L542.7,283.5" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M567.0,270.0 L549.6,279.6" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
 <polygon points="542.7,283.5 549.5,274.4 554.0,282.5" fill="#14213d"/>
 <line x1="222.0" y1="292.2" x2="242.4" y2="312.6" stroke="#14213d" stroke-width="4" stroke-linecap="round"/><line x1="242.4" y1="292.2" x2="222.0" y2="312.6" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
 <text x="232.2" y="283.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14213d">LDE</text>

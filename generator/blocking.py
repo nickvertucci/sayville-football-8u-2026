@@ -46,7 +46,6 @@ from __future__ import annotations
 import copy
 import re
 
-from common import position_name
 
 # The three fronts every offensive play is drawn and blocked against. An 8U team lines
 # up in one of these against us; the toggle on a play page is these in this order.
@@ -384,7 +383,7 @@ def scheme_intents(play: dict, form: dict, side: int) -> dict[str, dict]:
     if name == "Sweep" and roles.get("lead") and roles.get("trail")             and roles["trail"] != play.get("ball_carrier"):
         for role, other in (("lead", "trail"), ("trail", "lead")):
             intents[role] = {"block": "lead", "target": "force",
-                             "with": position_name(roles[other]).lower()}
+                             "with": roles[other]}
     if "slot" not in roles:
         intents.pop("slot", None)
     return intents
@@ -522,60 +521,15 @@ HEAD_UP = 0.3
 SHOULDER = 0.9
 
 
-# --------------------------------------------------------------- naming a defender --
+# --------------------------------------------------------------- naming a man --
 #
-# Every sentence has to name the man being blocked in words an eight-year-old already
-# uses. The defence's own position keys (NT, W, M, S, R) are for the defensive book;
-# nobody yells "block the W".
-
-DL_NOUNS = {"NT": "nose", "LDT": "defensive tackle", "RDT": "defensive tackle",
-            "LDE": "defensive end", "RDE": "defensive end",
-            "LDG": "defensive guard", "RDG": "defensive guard"}
-
-
-def noun(front: dict, label: str) -> str:
-    """What to call this defender out loud."""
-    role = front["roles"].get(label)
-    if role == "DL":
-        return DL_NOUNS.get(label, "lineman")
-    if role == "LB":
-        return "middle linebacker" if label == "MLB" else "linebacker"
-    # Every defensive back's key ends in S except the corners: FS, LS, MS, RS.
-    return "safety" if label.endswith("S") else "corner"
-
-
-def named(front: dict, label: str) -> str:
-    """This defender by name, side included, for a block the coach assigned to him.
-
-    `noun` is vague on purpose: a rule has to read right in every front, so it cannot
-    say which end. A named block belongs to one front, so it can — "the left end", "the
-    right inside linebacker" — using the front's own names where it has them.
-    """
-    names = front.get("position_names") or {}
-    if label in names:
-        return names[label].lower()
-    if label == "FS":
-        return "free safety"
-    side = {"L": "left", "R": "right"}.get(label[0]) if len(label) > 1 else None
-    base = noun(front, label)
-    return f"{side} {base}" if side else base
+# Every man has one name in this book and it is the one printed on the diagram: RDE,
+# RILB, RC on their side, X, FB, Y on ours. A sentence that says "the right inside
+# linebacker" under a picture that says RILB makes the reader translate; a sentence
+# that says RILB can be checked with a finger.
 
 
 # ------------------------------------------------------------ reading a front --
-
-
-LB_NOUNS = {"middle": "middle linebacker", "playside": "playside linebacker",
-            "backside": "backside linebacker", "outside": "outside linebacker"}
-
-
-def lb_noun(which: str) -> str:
-    """Name a linebacker by the job he is doing, never by his position key.
-
-    Which body it is changes with the front; which job it is does not. "Take the
-    playside linebacker" is the same instruction in all three fronts and it mirrors
-    cleanly onto the left-handed version of the play, which "take the S" does not.
-    """
-    return LB_NOUNS.get(which, "linebacker")
 
 
 def spots(front: dict, role: str) -> list[tuple[str, float, float]]:
@@ -698,7 +652,11 @@ def linebacker(front: dict, side: int, which: str = "playside", taken=()):
     inside = [s for s in lbs if not (force and s[0] == force[0])] or lbs
 
     if which == "outside":
-        ranked = sorted(lbs, key=lambda s: -s[1] * side)
+        # Playside only. When every linebacker is spoken for, the next one along is the
+        # far outside man, and Trips Right 18 Sweep was sending its tailback across the
+        # whole formation to him. Two on the playside man beats one on nobody.
+        near = [s for s in lbs if s[1] * side > 0.5] or lbs
+        ranked = sorted(near, key=lambda s: -s[1] * side)
     elif which == "middle":
         # Nearest the ball; toward the play when two are equally close, because the
         # one on the side the ball is going is the one who makes the tackle.
@@ -765,20 +723,9 @@ def perimeter_defender(front: dict, x: float, side: int, taken=()):
 
 # --------------------------------------------------------------- the sentences --
 #
-# Two halves, always in this order: where he is lined up, then what to do about it.
-# The first half is the part that changes with the front and the part a kid cannot see
-# from the huddle, so it goes first.
-
-# Clipped on purpose. This is the first thing on every line and it is the half the
-# player already half-knows, so it earns three words, not eight — "Nose head up on you",
-# not "The nose is head up on you." Across the book that is the difference between a
-# card you scan and a card you read.
-SHADE_CLAUSE = {
-    "over": "{Noun} head up on you.",
-    "inside": "{Noun} on your inside shoulder.",
-    "outside": "{Noun} on your outside shoulder.",
-    "free": "Nobody on you.",
-}
+# One job, one short sentence, one more only if the job has a second part. Every verb
+# opens with the thing to do, never with a description of where the defence is standing:
+# the picture above it already shows that. test_assignments.py holds the length.
 
 
 # Anybody starting further back than this is not on the line of scrimmage, so nobody
@@ -786,26 +733,12 @@ SHADE_CLAUSE = {
 ON_THE_LINE = -1.2
 
 
-def shade_clause(front, spot) -> tuple[str, tuple | None]:
-    """Where the man on this blocker is lined up — for blockers who have one.
-
-    A back is not covered by anybody. Telling a halfback four yards deep that "the
-    tackle is head up on you" describes a defender he is nowhere near, and telling a
-    slot split eight yards wide that "nobody is over you" is true and useless. Both
-    got the clause because the function only ever looked at x.
-    """
-    x, y = spot[0], spot[1]
-    if y <= ON_THE_LINE:
-        return "", None
-    label, dx, dy, shade = covering(front, x)
-    if shade == "free":
-        return SHADE_CLAUSE["free"], None
-    n = noun(front, label)
-    return SHADE_CLAUSE[shade].format(Noun=n[0].upper() + n[1:]), (label, dx, dy)
-
-
-def side_word(side: int) -> str:
-    return "right" if side > 0 else "left"
+def man_over(front, spot) -> tuple | None:
+    """The down lineman on this blocker, or None: uncovered, or not on the line."""
+    if spot[1] <= ON_THE_LINE:
+        return None
+    label, dx, dy, shade = covering(front, spot[0])
+    return None if shade == "free" else (label, dx, dy)
 
 
 # ------------------------------------------------------------------- the verbs --
@@ -914,43 +847,29 @@ def v_god(front, spot, side, intent, taken=()):
         inside = [s for s in dl if lo + ON_SHADE < s[1] < hi - ON_SHADE]
         if inside:
             man = min(inside, key=lambda s: abs(s[1] - x))
-            way = "left" if man[1] < x else "right"
-            text = (f"G — the {noun(front, man[0])} is in your inside gap. Step "
-                    f"to your {way} and take him. Head across him — nobody "
-                    "crosses your face.")
+            text = f"G — block the {man[0]} in your inside gap."
             return text, to(spot, man), man
 
     on = [s for s in dl if abs(s[1] - x) <= ON_SHADE]
     if on:
         man = min(on, key=lambda s: abs(s[1] - x))
-        text = (f"O — your gap is empty, so take the {noun(front, man[0])} on "
-                "you. Hands inside, pads under his, drive him back.")
+        text = f"O — drive the {man[0]} back."
         return text, to(spot, man), man
 
     lb = nearest_linebacker(front, spot, side, taken)
     if lb is None:
-        return ("D — nothing in your gap and nobody on you. Get downfield and "
-                "block the first different shirt you find."), [[0.0, 3.0]], None
-    # `named`, not `noun`: three linemen can climb on the same snap, and "get the
-    # linebacker" three times over does not tell any of them which one is his. A
-    # GOD rule is resolved against one front, so it is allowed to say which.
-    text = (f"D — nothing in your gap and nobody on you. Go downfield and get "
-            f"the {named(front, lb[0])}.")
+        return "D — go downfield. Block the first man.", [[0.0, 3.0]], None
+    text = f"D — climb to the {lb[0]}."
     return text, to(spot, lb), lb
 
 
 def v_base(front, spot, side, intent, taken=()):
     """Drive the man over you. `drive` says which way he goes."""
-    clause, man = shade_clause(front, spot)
+    man = man_over(front, spot)
     if man is None:                      # uncovered: there is nobody to base block
         return v_down(front, spot, side, intent, taken)
-    drive = intent.get("drive", "back")
-    if drive == "out":
-        text = f"{clause} Drive him to the sideline. The ball goes inside you."
-    elif drive == "in":
-        text = f"{clause} Turn him inside. The ball goes around behind you."
-    else:
-        text = f"{clause} Hands inside, pads under his, drive him back."
+    way = {"out": "outside", "in": "inside"}.get(intent.get("drive"), "back")
+    text = f"Turn the {man[0]} {way}." if way != "back" else f"Drive the {man[0]} back."
     return text, to(spot, man)
 
 
@@ -973,8 +892,8 @@ def v_release(front, spot, side, intent, taken=()):
     lb = linebacker(front, side, which, taken)
     if lb is None:
         return v_base(front, spot, side, dict(intent, drive="in"), taken)
-    who = noun(front, edge[0]) if edge else "man on the edge"
-    text = f"Leave the {who} — he is kicked out. Go take the {lb_noun(which)}."
+    leave = f"Leave the {edge[0]}. " if edge else ""
+    text = f"{leave}Climb to the {lb[0]}."
     return text, to(spot, lb)
 
 
@@ -983,10 +902,7 @@ def v_down(front, spot, side, intent, taken=()):
     man = first_inside(front, spot[0], side)
     if man is None:
         return v_cutoff(front, spot, side, intent, taken)
-    n = noun(front, man[0])
-    where = ("head up" if abs(man[1] - spot[0]) <= HEAD_UP else "inside shoulder")
-    text = (f"Block down on the {n}, {where}. "
-            "Head across him — nobody crosses your face.")
+    text = f"Block down on the {man[0]}."
     return text, to(spot, man)
 
 
@@ -998,8 +914,7 @@ def v_reach(front, spot, side, intent, taken=()):
     # told to reach thin air is a lineman blocking nobody, so he climbs instead.
     if man is None or abs(man[1] - spot[0]) > SHOULDER:
         return v_climb(front, spot, side, dict(intent, target="playside"), taken)
-    n = noun(front, man[0])
-    text = f"Reach the {n} to your {side_word(side)}. Head across his playside shoulder."
+    text = f"Reach the {man[0]}. Get outside him."
     return text, to(spot, man)
 
 
@@ -1020,13 +935,9 @@ def v_double(front, spot, side, intent, taken=()):
         return v_climb(front, spot, side, intent, taken)
     which = intent.get("target", "middle").replace("-lb", "")
     lb = linebacker(front, side, which, taken)
-    n = noun(front, man[0])
     if lb is None:
-        return (f"Help on the {n} and drive him off the spot. The hole is off his "
-                "back."), to(spot, man)
-    clause, _ = shade_clause(front, spot)
-    text = " ".join(x for x in (clause, f"Help on the {n},",
-                                f"then take the {lb_noun(which)}.") if x)
+        return f"Help on the {man[0]}.", to(spot, man)
+    text = f"Help on the {man[0]}, then climb to the {lb[0]}."
     return text, to(spot, man) + to(spot, lb)
 
 
@@ -1036,31 +947,24 @@ def v_climb(front, spot, side, intent, taken=()):
     lb = linebacker(front, side, which, taken)
     if lb is None:
         return v_cutoff(front, spot, side, intent, taken)
-    clause, man = shade_clause(front, spot)
-    # A back has no shade clause at all, so joining blindly left a leading space on
-    # the card — visible on the site as an indented assignment.
-    lead = clause if man is None else f"{clause} Step past him."
-    text = " ".join(x for x in (lead, f"Climb to the {lb_noun(which)}.",
-                                "Head across him.") if x)
+    text = f"Climb to the {lb[0]}."
     return text, to(spot, lb)
 
 
 def v_cutoff(front, spot, side, intent, taken=()):
     """The backside. Nobody chases this down from behind."""
-    clause, man = shade_clause(front, spot)
+    man = man_over(front, spot)
     if man is not None:
-        text = f"{clause} Cut him off — get between him and the ball."
-        return text, to(spot, man)
+        return f"Cut off the {man[0]}.", to(spot, man)
     # Aim at the man who actually chases it down. The first version drew a fixed
     # 1.8-yard stub from wherever the blocker stood, which is a reasonable line for a
     # guard and a meaningless one for a slot seven yards wide — he was drawn taking
     # two steps infield and stopping.
     lb = linebacker(front, side, "backside", taken)
-    clause, _ = shade_clause(front, spot)
-    text = " ".join(x for x in (clause, "Cut off the backside.",
-                                "Never quit on the play.") if x)
     if lb is None:
-        return text, [[round(0.9 * side, 2), 0.7], [round(1.8 * side, 2), 1.6]], None
+        return "Cut off the backside.", [[round(0.9 * side, 2), 0.7],
+                                         [round(1.8 * side, 2), 1.6]], None
+    text = f"Cut off the {lb[0]}."
     return text, [[round(0.45 * (lb[1] - spot[0]), 2), round(0.2 - spot[1], 2)]] \
         + to(spot, lb), lb
 
@@ -1073,14 +977,13 @@ def v_hinge(front, spot, side, intent, taken=()):
     trailing a bootleg — hinged right on a play going left, which is the one direction
     that does not protect the man the verb exists to protect.
     """
-    text = "Hinge back and protect the outside. Nobody gets past you."
+    text = "Hinge back. Protect the outside."
     return text, [[round(0.5 * side, 2), -0.4], [round(1.4 * side, 2), -1.4]]
 
 
 def v_wedge(front, spot, side, intent, taken=()):
     """Shoulder to shoulder and push. Nobody picks a man."""
-    text = ("Shoulder to shoulder with the man beside you, and push. Low pads — never "
-            "look for a man.")
+    text = "Shoulder to shoulder. Stay low and push."
     inside = -1 if spot[0] > 0 else (1 if spot[0] < 0 else 0)
     # Finish at the line, not a fixed step from wherever he started — a fullback three
     # yards deep was being drawn wedging to a yard behind the line and stopping there.
@@ -1100,13 +1003,10 @@ def v_kick(front, spot, side, intent, taken=()):
     man = edge_defender(front, side)
     if man is None:
         return v_lead(front, spot, side, intent, taken)
-    n = noun(front, man[0])
     if (man[1] - spot[0]) * side < -0.3:
-        text = (f"Block down on the {n}, inside shoulder. Head across him — "
-                "nobody crosses your face.")
+        text = f"Block down on the {man[0]}."
     else:
-        text = (f"Kick the {n} out. Aim at his outside hip. Never let him come "
-                "underneath you.")
+        text = f"Kick out the {man[0]}."
     return text, to(spot, man)
 
 
@@ -1253,27 +1153,29 @@ def v_lead(front, spot, side, intent, taken=()):
         # `with` names the other back on the same man. That is a double team the
         # coach asked for, so it never turns up inside just because the first back
         # got there first -- being on him already is the point.
+        # "Around the Y" only when he starts inside the Y. Single Back's wing is already
+        # out there, and telling him to go round a man he is standing outside is noise.
+        end, end_pos = intent.get("_edge"), intent.get("_edge_pos")
+        go = (f"Bubble around the {end_pos}. "
+              if end is not None and side * (spot[0] - end) < 0 else "")
         if man is not None and intent.get("with"):
-            text = (f"Bubble out around our end, then double team the "
-                    f"{noun(front, man[0])} with the {intent['with']}.")
+            text = f"{go}Double the {man[0]} with the {intent['with']}."
             return text, bubble_out(spot, man, side, intent.get("_edge")), man
         if man is not None and man[0] in taken and not wide:
             # Somebody is already on him and there is nobody further out. Turn up
             # inside rather than putting two blockers on one defender.
             inside = linebacker(front, side, "playside", taken)
             if inside is not None and inside[0] not in taken:
-                text = (f"Bubble around our end, then turn up inside — the {lb_noun('playside')} "
-                        "is the man who shows. Head across him.")
+                text = f"{go}Turn up inside. Block the {inside[0]}."
                 return text, bubble_then_inside(
                     spot, intent.get("_edge"), man, inside, side), inside
         if man is not None:
-            text = (f"Bubble out around our end — do not run up into the line. Block "
-                    f"the first man out there; here it is the {noun(front, man[0])}.")
+            text = f"{go}Block the {man[0]}."
             return text, bubble_out(spot, man, side, intent.get("_edge")), man
     aim = intent.get("_hole")
     if aim is None:
         aim = 1.6 * side
-    text = "Lead through the hole. Block the first man who shows in it."
+    text = "Lead through the hole. Block the first man."
     return text, [[round(0.6 * (aim - spot[0]) + 0.2 * side, 2), round(0.4 - spot[1], 2)],
                   [round(aim - spot[0], 2), round(2.4 - spot[1], 2)]], None
 
@@ -1282,10 +1184,8 @@ def v_screen(front, spot, side, intent, taken=()):
     """Get in front of the man on the perimeter and stay there."""
     man = perimeter_defender(front, spot[0], side, taken)
     if man is None:
-        return ("Run at the first man outside and screen him off. Stay in his way."), [[round(1.2 * side, 2), 3.0]]
-    n = (lb_noun("outside") if front["roles"].get(man[0]) == "LB"
-         else noun(front, man[0]))
-    text = f"Run at the {n} and screen him off. Stay in his way."
+        return ("Block the first man outside."), [[round(1.2 * side, 2), 3.0]]
+    text = f"Block the {man[0]}."
     return text, to(spot, man)
 
 
@@ -1301,21 +1201,18 @@ def v_man(front, spot, side, intent, taken=()):
     """
     label = intent["man"]
     x, y = front["alignment"][label]
-    n = named(front, label)
     path = [list(p) for p in intent.get("via", [])]
+    how = f"{intent['how']}. " if intent.get("how") else ""
     if intent.get("help"):
         helped = intent["help"]
         hx, hy = front["alignment"][helped]
         path += to(spot, (helped, hx, hy))
-        text = f"Help on the {named(front, helped)}, then block the {n}."
+        text = f"{how}Help on the {helped}, then block the {label}."
     elif intent.get("with"):
-        # A double team: `with` is the teammate on the same man, in words.
-        lead = f"{intent['how']}, then double" if intent.get("how") else "Double"
-        text = f"{lead} team the {n} with the {intent['with']}."
-    elif intent.get("how"):
-        text = f"{intent['how']}, then block the {n}."
+        # A double team: `with` is the teammate on the same man.
+        text = f"{how}Double the {label} with the {intent['with']}."
     else:
-        text = f"Block the {n}."
+        text = f"{how}Block the {label}."
     return text, path + to(spot, (label, x, y))
 
 
@@ -1328,17 +1225,16 @@ def v_protect(front, spot, side, intent, taken=()):
     """
     if spot[1] < -2.0:
         out = 1 if spot[0] > 0 else (-1 if spot[0] < 0 else 0)
-        return ("Step up and out, hands up. Pick up anybody coming at the quarterback.",
+        return ("Step up. Block the first rusher.",
                 [[round(0.6 * out, 2), 0.9]])
-    return ("Pass block: step back, hands up, and stay between your man and the "
-            "quarterback."), [[0.0, -0.7]]
+    return "Pass block. Protect the QB.", [[0.0, -0.7]]
 
 
 def v_decoy(front, spot, side, intent, taken=()):
     """Sell something that is not happening. The path is hand-drawn because the lie is
     the point — it copies another play's path, and that path is not derivable from
     where the defence is standing."""
-    text = intent.get("sell") or "Run your path at full speed and block whatever shows."
+    text = intent.get("sell") or "Run your path. Sell it."
     return text, None
 
 
@@ -1377,7 +1273,9 @@ def resolve(pos: str, intent: dict, alignment: dict, front: dict, side: int,
         # `lead` is the other verb that has to know where our OWN people are. Its
         # job is written as "around our end", and no defensive front can say where
         # our end is standing.
-        intent = dict(intent, _edge=playside_edge(alignment, side))
+        end = playside_edge(alignment, side)
+        intent = dict(intent, _edge=end, _edge_pos=next(
+            (p for p, v in alignment.items() if v[0] == end and v[1] >= -1.0), None))
     if verb == "god":
         # GOD is the only verb that has to know where our OWN people are: the
         # gap it starts with is the space between this blocker and the man
@@ -1447,7 +1345,7 @@ def resolve_play(play: dict, alignment: dict, front: dict, side: int,
     carrier, a fake, a route, a lead back whose path is the play itself — is passed
     through untouched, because none of those depend on where the defence lines up.
     """
-    out, taken = {}, set()
+    out, taken, claimed = {}, set(), {}
     # In reading order, so the answer does not depend on dict ordering: the line from
     # the middle out, then the backs. A lineman is closer to the second level than a
     # back is, so he gets first refusal on the linebacker he is climbing to.
@@ -1459,7 +1357,17 @@ def resolve_play(play: dict, alignment: dict, front: dict, side: int,
             out[pos] = spec
             continue
         r = resolve(pos, spec, alignment, front, side, hole, taken)
-        if r.pop("claimed", None):
-            taken.add(claimed_lb(front, alignment[pos], r["path"]))
+        man = r.pop("claimed", None)
+        if man:
+            taken.add(man)
+            claimed[pos] = man
         out[pos] = r
+    # A double team is two men on one body. When the front spreads the pair onto two
+    # defenders, each just has his own block, and the card must not say otherwise.
+    for pos, spec in play["assignments"].items():
+        mate = spec.get("with")
+        if spec.get("block") == "lead" and mate and claimed.get(mate) != claimed.get(pos):
+            out[pos]["rule"] = out[pos]["rule"].replace(
+                f"Double the {claimed.get(pos)} with the {mate}.",
+                f"Block the {claimed.get(pos)}.")
     return {p: out[p] for p in play["assignments"]}

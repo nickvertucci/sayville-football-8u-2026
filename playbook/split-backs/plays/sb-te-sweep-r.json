@@ -1,68 +1,40 @@
 {
   "id": "sb-te-sweep-r",
-  "order": 27,
   "formation": "split-backs",
   "name": "Split Formation - Z Right - X Sweep Right",
   "code": "25",
   "call": "Split Formation Z Right X Sweep Right",
-  "type": "run",
+  "type": "run",
   "scheme": "Sweep",
   "direction": "right",
   "ball_carrier": "X",
   "assignments": {
     "X": {
-      "rule": "Stay down in your stance — no motion. At the snap run flat behind the quarterback, take the handoff at full speed and get to the right edge. Turn up outside the backs.",
+      "rule": "No motion. Take the handoff. Sweep right.",
       "type": "run",
       "path": [
-        [
-          2.2,
-          -1.9
-        ],
-        [
-          5.2,
-          -2.1
-        ],
-        [
-          10.7,
-          -1.5
-        ],
-        [
-          11.2,
-          0.7
-        ],
-        [
-          11.2,
-          4.1
-        ],
-        [
-          11.2,
-          7.5
-        ]
+        [2.2, -1.9],
+        [5.2, -2.1],
+        [10.7, -1.5],
+        [11.2, 0.7],
+        [11.2, 4.1],
+        [11.2, 7.5]
       ]
     },
     "QB": {
-      "rule": "Open right and hand the ball to the left tight end as he comes across behind you, then fake a run to the left.",
+      "rule": "Hand to the X as he crosses. Fake left.",
       "type": "fake",
       "path": [
-        [
-          0.9,
-          -0.8
-        ],
-        [
-          -0.8,
-          -1.0
-        ],
-        [
-          -3.6,
-          -0.8
-        ]
+        [0.9, -0.8],
+        [-0.8, -1.0],
+        [-3.6, -0.8]
       ]
     }
   },
   "coaching_points": [
-    "No motion before the snap. The end stays down in his stance, so the play is legal and nothing tips it off.",
-    "The handoff is the whole play: the quarterback opens right and puts the ball in the end's belly at full speed, then carries out his fake.",
-    "Both backs bubble around the Y — out and around, never up into the line. The fullback takes the outside linebacker and the tailback carries on outside to help the Z on the corner. They used to double the same linebacker between them, which left the corner alone against one blocker on the play that has to get outside him."
+    "No motion. The runner stays in his stance until the snap.",
+    "Handoff at full speed. The QB just puts it in his belly.",
+    "Both backs go around the Y: the FB on the linebacker, the TB outside to help the Z."
   ],
   "fronts": {
     "4-4": {
@@ -71,10 +43,7 @@
         "man": "ROLB",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ]
+          [2.6, 1.8]
         ]
       },
       "TB": {
@@ -83,14 +52,8 @@
         "with": "Z",
         "how": "Bubble around the Y",
         "via": [
-          [
-            7.0,
-            1.8
-          ],
-          [
-            8.7,
-            3.8
-          ]
+          [7.0, 1.8],
+          [8.7, 3.8]
         ]
       }
     },
@@ -100,10 +63,7 @@
         "man": "ROLB",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ]
+          [2.6, 1.8]
         ]
       },
       "TB": {
@@ -112,14 +72,8 @@
         "with": "Z",
         "how": "Bubble around the Y",
         "via": [
-          [
-            7.0,
-            1.8
-          ],
-          [
-            8.7,
-            3.8
-          ]
+          [7.0, 1.8],
+          [8.7, 3.8]
         ]
       }
     },
@@ -129,10 +83,7 @@
         "man": "ROLB",
         "how": "Bubble around the Y",
         "via": [
-          [
-            2.6,
-            1.8
-          ]
+          [2.6, 1.8]
         ]
       },
       "TB": {
@@ -141,14 +92,8 @@
         "with": "Z",
         "how": "Bubble around the Y",
         "via": [
-          [
-            7.0,
-            1.8
-          ],
-          [
-            8.7,
-            3.8
-          ]
+          [7.0, 1.8],
+          [8.7, 3.8]
         ]
       }
     }

@@ -20,50 +20,17 @@
     "RC": "DB"
   },
   "alignment": {
-    "LDE": [
-      -4.4,
-      0.8
-    ],
-    "LDT": [
-      -2.4,
-      0.8
-    ],
-    "LDG": [
-      -1.2,
-      0.8
-    ],
-    "RDG": [
-      1.2,
-      0.8
-    ],
-    "RDT": [
-      2.4,
-      0.8
-    ],
-    "RDE": [
-      4.4,
-      0.8
-    ],
-    "LOLB": [
-      -2.6,
-      2.0
-    ],
-    "MLB": [
-      0.0,
-      2.0
-    ],
-    "ROLB": [
-      2.6,
-      2.0
-    ],
-    "LC": [
-      -8.0,
-      2.0
-    ],
-    "RC": [
-      8.0,
-      2.0
-    ]
+    "LDE": [-4.4, 0.8],
+    "LDT": [-2.4, 0.8],
+    "LDG": [-1.2, 0.8],
+    "RDG": [1.2, 0.8],
+    "RDT": [2.4, 0.8],
+    "RDE": [4.4, 0.8],
+    "LOLB": [-2.6, 2.0],
+    "MLB": [0.0, 2.0],
+    "ROLB": [2.6, 2.0],
+    "LC": [-8.0, 2.0],
+    "RC": [8.0, 2.0]
   },
   "position_names": {
     "LDE": "Left defensive end",
@@ -78,121 +45,87 @@
   },
   "assignments": {
     "LDE": {
-      "rule": "Contain. Rush his outside shoulder, keep your outside arm free. Nothing gets outside you.",
+      "rule": "Contain. Keep your outside arm free. Nothing gets outside you.",
       "type": "attack",
       "path": [
-        [
-          -0.4,
-          -1.3
-        ]
+        [-0.4, -1.3]
       ]
     },
     "LDT": {
-      "rule": "Fire low into the man over you and hold your ground. Pads under his pads. Do not get driven back one inch.",
+      "rule": "Fire low into your man. Do not give ground.",
       "type": "attack",
       "path": [
-        [
-          0.0,
-          -1.3
-        ]
+        [0.0, -1.3]
       ]
     },
     "LDG": {
-      "rule": "Fire low into the gap on your inside. Get skinny and get penetration — a pile in the backfield is a stop.",
+      "rule": "Fire low through your inside gap. Get into the backfield.",
       "type": "attack",
       "path": [
-        [
-          0.4,
-          -1.4
-        ]
+        [0.4, -1.4]
       ]
     },
     "RDG": {
-      "rule": "Fire low into the gap on your inside. Get skinny and get penetration — a pile in the backfield is a stop.",
+      "rule": "Fire low through your inside gap. Get into the backfield.",
       "type": "attack",
       "path": [
-        [
-          -0.4,
-          -1.4
-        ]
+        [-0.4, -1.4]
       ]
     },
     "RDT": {
-      "rule": "Fire low into the man over you and hold your ground. Pads under his pads. Do not get driven back one inch.",
+      "rule": "Fire low into your man. Do not give ground.",
       "type": "attack",
       "path": [
-        [
-          0.0,
-          -1.3
-        ]
+        [0.0, -1.3]
       ]
     },
     "RDE": {
-      "rule": "Contain. Rush his outside shoulder, keep your outside arm free. Nothing gets outside you.",
+      "rule": "Contain. Keep your outside arm free. Nothing gets outside you.",
       "type": "attack",
       "path": [
-        [
-          0.4,
-          -1.3
-        ]
+        [0.4, -1.3]
       ]
     },
     "LOLB": {
-      "rule": "Two yards deep. Fill the first crack that shows on your side. Do not wait and read on the goal line — go.",
+      "rule": "Fill the first hole on your side. Do not wait.",
       "type": "read",
       "path": [
-        [
-          -0.2,
-          -1.2
-        ]
+        [-0.2, -1.2]
       ]
     },
     "MLB": {
-      "rule": "Two yards deep over the center. Anything up the middle is yours. Meet the wedge low and stop its feet.",
+      "rule": "The middle is yours. Hit low. Stop their feet.",
       "type": "read",
       "path": [
-        [
-          0.0,
-          -1.2
-        ]
+        [0.0, -1.2]
       ]
     },
     "ROLB": {
-      "rule": "Two yards deep. Fill the first crack that shows on your side. Do not wait and read on the goal line — go.",
+      "rule": "Fill the first hole on your side. Do not wait.",
       "type": "read",
       "path": [
-        [
-          0.2,
-          -1.2
-        ]
+        [0.2, -1.2]
       ]
     },
     "LC": {
-      "rule": "Two yards off. Force everything back inside and tackle low. You are the edge — nothing gets around you.",
+      "rule": "Force it back inside. Tackle low. Nothing gets around you.",
       "type": "read",
       "path": [
-        [
-          0.9,
-          -0.5
-        ]
+        [0.9, -0.5]
       ]
     },
     "RC": {
-      "rule": "Two yards off. Force everything back inside and tackle low. You are the edge — nothing gets around you.",
+      "rule": "Force it back inside. Tackle low. Nothing gets around you.",
       "type": "read",
       "path": [
-        [
-          -0.9,
-          -0.5
-        ]
+        [-0.9, -0.5]
       ]
     }
   },
   "coaching_points": [
-    "Everybody plays low. Whoever gets under the other team's pads wins the down, and at this age that is nearly the whole game on the goal line.",
-    "This front has no safety. If they get past the linebackers there is nobody left, so do not call it outside the five unless it is short yardage.",
-    "Against a wedge, the middle linebacker meets it low and the two guards get penetration to break it up. A wedge that keeps moving forward scores.",
-    "Two yards is the closest the linebackers may legally line up. Do not let them creep, and do not let anyone lean forward before the snap — that is a blitz and it is a penalty on the head coach."
+    "Low man wins. Pads under pads.",
+    "No safety back there. Only call it inside the five or on short yardage.",
+    "Linebackers stay two yards back until the snap. Creeping up is a penalty."
   ],
   "legal": "Six down linemen, which is the cap. Three linebackers at two yards and both corners at two yards, which is the minimum depth. No blitzing."
 }

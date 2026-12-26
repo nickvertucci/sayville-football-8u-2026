@@ -1,6 +1,5 @@
 {
   "id": "sg-te-out-l",
-  "order": 2,
   "formation": "shotgun",
   "name": "Shotgun - Z Left - X Slant Pass Left",
   "code": "34",
@@ -10,34 +9,22 @@
   "direction": "left",
   "ball_carrier": "X",
   "alignment": {
-    "Z": [
-      -5.6,
-      -1.5
-    ]
+    "Z": [-5.6, -1.5]
   },
   "assignments": {
     "X": {
-      "rule": "Take one step up, then slant out flat toward the left sideline, almost along the line of scrimmage. Look for the ball right away.",
+      "rule": "One step up. Slant flat left. Look for the ball.",
       "type": "pass",
       "path": [
-        [
-          -0.8,
-          0.6
-        ],
-        [
-          -4.6,
-          1.1
-        ]
+        [-0.8, 0.6],
+        [-4.6, 1.1]
       ]
     },
     "QB": {
-      "rule": "Catch the snap, take one step and throw to the left tight end as he slants out. If he is covered, tuck it and run.",
+      "rule": "Catch the snap. One step. Throw to the X. If covered, run.",
       "type": "pass",
       "path": [
-        [
-          0.0,
-          -0.6
-        ]
+        [0.0, -0.6]
       ]
     }
   },
@@ -50,8 +37,7 @@
     }
   },
   "coaching_points": [
-    "Everybody but the tight end and the Z pass blocks: step back, hands up, stay between your man and the quarterback.",
-    "The slant stays flat — one step up and out, almost on the line of scrimmage. Any deeper and he runs into the linebackers.",
-    "The quarterback throws it as soon as the tight end clears the end. If he is covered, tuck it and run — no second look."
+    "The X slants flat, almost on the line. Any deeper and he meets the linebackers.",
+    "Throw as soon as the X clears the end. If he is covered, run."
   ]
 }
